@@ -91,7 +91,8 @@ export const SEDES = [];
    'fondo' solo hace falta cuando el logo trae su propio color de fondo
    incrustado (no transparente): el hueco se tiñe de ese color y el logo
    ocupa la tarjeta entera, en vez de quedar como un recorte sobre blanco.
-   'alto: true' para un logo casi cuadrado: se le da más altura en la tarjeta. */
+   'alto: true' para un logo casi cuadrado: se le da más altura en la tarjeta.
+   Sin 'url', el logo sale igual pero sin enlace. */
 export const PATROCINADORES = [
   {
     nombre: "Caja Rural de Asturias",
@@ -143,6 +144,12 @@ export const PATROCINADORES = [
     url: "https://www.hsanmiguel.com/",
     nivel: "",
     alto: true
+  },
+  {
+    nombre: "Varsovia",
+    logo: "img/patrocinadores/varsovia.png",
+    url: "",         // pendiente: Rubén tiene que decir a dónde enlaza
+    nivel: ""
   },
   {
     nombre: "Deporte Asturiano",

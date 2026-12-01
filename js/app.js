@@ -1104,8 +1104,10 @@ function huecoPatrocinador(p) {
     const propio = p.fondo
       ? ` class="patro-logo--propio" style="--fondo: ${rutaCss(p.fondo)}"`
       : p.alto ? ` class="patro-logo--alto"` : "";
+    // Sin url todavía: misma tarjeta, pero sin enlace
+    const enlace = p.url ? ` href="${esc(p.url)}" rel="sponsored noopener" target="_blank" aria-label="${esc(p.nombre)}"` : "";
     return `
-    <a${propio} href="${esc(p.url)}" rel="sponsored noopener" target="_blank" aria-label="${esc(p.nombre)}">
+    <a${propio}${enlace}>
       <img src="${esc(p.logo)}" alt="${esc(p.nombre)}" loading="lazy">
     </a>`;
   }
