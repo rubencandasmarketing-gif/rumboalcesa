@@ -148,7 +148,7 @@ export const PATROCINADORES = [
   {
     nombre: "Varsovia",
     logo: "img/patrocinadores/varsovia.png",
-    url: "",         // pendiente: Rubén tiene que decir a dónde enlaza
+    url: "https://varsoviagijon.com/",
     nivel: ""
   },
   {
