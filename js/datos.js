@@ -79,7 +79,7 @@ export const CONFIG = {
     logoClaro: "img/patrocinadores/varsovia-blanco.png",  // blanco, para ir sobre su color
     color: "#8A1820",       // granate de la marca: tiñe sus espacios
     colorOscuro: "#5E0B12",
-    lema: "Gijón · Frente a la playa de San Lorenzo",
+    lema: "",        // línea opcional bajo el logo. Vacía: tienen varios locales, no se cita ninguno
     banner: "",      // creatividad ancha propia para la sala del directo (opcional)
     url: "https://varsoviagijon.com/"
   }
