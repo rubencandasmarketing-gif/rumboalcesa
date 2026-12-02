@@ -12,16 +12,20 @@ Cada encargo que cambie la web termina publicado, sin que Rubén tenga que pedir
 4. Abrir la página cambiada en la web publicada, comprobar que se ve el
    cambio y dar a Rubén el enlace.
 
-Desde el 2 de diciembre de 2026 el push a `main` a veces NO arranca el
-despliegue. Si a los 2 minutos la web no sirve el commit nuevo, comprobar
-con `gh api "repos/rubencandasmarketing-gif/rumboalcesa/actions/runs?per_page=2"`
+GitHub a veces arranca el despliegue de un push con 10-20 minutos de retraso
+(visto el 2 de diciembre de 2026). Si a los 2 minutos la web no sirve el
+commit nuevo, comprobar con
+`gh api "repos/rubencandasmarketing-gif/rumboalcesa/actions/runs?per_page=3"`
 y, si no hay ejecución para ese commit, lanzarla a mano:
 `gh api -X POST repos/rubencandasmarketing-gif/rumboalcesa/actions/workflows/339328977/dispatches -f ref=main`
 
-Ojo: el despliegue automático de ese push puede llegar con retraso (minutos)
-y, si entre medias se publicó un commit posterior a mano, lo PISA con la
-versión vieja. Tras varios cambios seguidos, comprobar al final que la web
-sirve el último commit y, si no, lanzar otra vez el despliegue a mano.
+El workflow está protegido contra los dos fallos de GitHub que se han visto:
+
+- **Despliegue atrasado de un commit viejo:** antes de publicar comprueba que
+  su commit sigue siendo el último de `main`; si no lo es, termina sin
+  publicar nada (y sin error), así que ya no puede pisar una versión nueva.
+- **"No artifacts named github-pages":** espera unos segundos tras subir el
+  paquete y, si la publicación falla, la reintenta una vez.
 
 Una propuesta que Rubén aún no ha aprobado no va a `main` (se publicaría):
 se guarda en la rama `claude/serene-davinci-nckt1e`, que no se despliega.

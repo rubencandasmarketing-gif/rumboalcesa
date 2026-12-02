@@ -19,13 +19,28 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.reintento.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      # GitHub a veces arranca este trabajo con muchos minutos de retraso. Si
+      # mientras tanto se ha subido un commit mas nuevo, publicar este pisaria
+      # la web con una version vieja: en ese caso no se publica nada.
+      - name: Comprobar que este commit sigue siendo el ultimo de main
+        id: vigente
+        run: |
+          ULTIMO=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$ULTIMO" = "$GITHUB_SHA" ]; then
+            echo "si=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "si=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Hay un commit mas nuevo en main (${ULTIMO::7}). Esta version (${GITHUB_SHA::7}) no se publica."
+          fi
 
       # enablement: true activa GitHub Pages si aun no lo esta,
       # asi no hace falta tocar Settings -> Pages a mano.
       - uses: actions/configure-pages@v5
+        if: steps.vigente.outputs.si == 'true'
         with:
           enablement: true
 
@@ -33,6 +48,7 @@ jobs:
       # del dominio. Se copia todo el repositorio menos lo interno.
       # El juego vive en /juego/, sin enlaces y con noindex.
       - name: Montar sitio
+        if: steps.vigente.outputs.si == 'true'
         run: |
           mkdir _site
           tar --exclude='./.git' --exclude='./.github' --exclude='./_site' \
@@ -45,6 +61,7 @@ jobs:
       # archivos nuevos y el cambio se ve al momento. Solo en la copia que
       # se publica; el repositorio no cambia.
       - name: Marcar version en CSS y JS
+        if: steps.vigente.outputs.si == 'true'
         run: |
           V="${GITHUB_SHA::7}"
           cd _site
@@ -52,8 +69,27 @@ jobs:
           sed -i -E "s#(from +|import\()([\"'])(\./[^\"'?]+\.js)\2#\1\2\3?v=$V\2#g" js/*.js
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.vigente.outputs.si == 'true'
         with:
           path: _site
 
+      # A veces GitHub tarda unos segundos en "ver" el paquete recien subido y
+      # la publicacion falla con "No artifacts named github-pages". Se espera
+      # un poco y, si aun asi falla, se reintenta una vez antes de dar error.
+      - name: Esperar a que GitHub registre el paquete
+        if: steps.vigente.outputs.si == 'true'
+        run: sleep 10
+
       - id: deployment
+        if: steps.vigente.outputs.si == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar antes de reintentar
+        if: steps.vigente.outputs.si == 'true' && steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - name: Reintentar la publicacion
+        id: reintento
+        if: steps.vigente.outputs.si == 'true' && steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
