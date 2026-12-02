@@ -166,5 +166,3 @@ hacerlo. Los números son los que se le dieron a él.
 
 27. Cloudflare delante del dominio (cabeceras de seguridad y protección contra saturación). DECIDIDO: sí, pero DESPUÉS del lanzamiento, con calma. Es un cambio de DNS en IONOS, guiado paso a paso.
 
-
-<!-- prueba de la protección de publicación: 1 -->
