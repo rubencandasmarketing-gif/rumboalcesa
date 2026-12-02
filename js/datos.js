@@ -75,8 +75,12 @@ export const CONFIG = {
   patrocinadorPrincipal: {
     activo: true,
     nombre: "Varsovia",
-    logo: "img/patrocinadores/varsovia.png",   // fondo transparente
-    banner: "",      // creatividad ancha para la sala del directo (si falta, se usa el logo)
+    logo: "img/patrocinadores/varsovia.png",          // granate, fondo transparente
+    logoClaro: "img/patrocinadores/varsovia-blanco.png",  // blanco, para ir sobre su color
+    color: "#8A1820",       // granate de la marca: tiñe sus espacios
+    colorOscuro: "#5E0B12",
+    lema: "Gijón · Frente a la playa de San Lorenzo",
+    banner: "",      // creatividad ancha propia para la sala del directo (opcional)
     url: "https://varsoviagijon.com/"
   }
 };
