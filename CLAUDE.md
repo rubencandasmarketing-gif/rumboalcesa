@@ -18,6 +18,14 @@ con `gh api "repos/rubencandasmarketing-gif/rumboalcesa/actions/runs?per_page=2"
 y, si no hay ejecución para ese commit, lanzarla a mano:
 `gh api -X POST repos/rubencandasmarketing-gif/rumboalcesa/actions/workflows/339328977/dispatches -f ref=main`
 
+Ojo: el despliegue automático de ese push puede llegar con retraso (minutos)
+y, si entre medias se publicó un commit posterior a mano, lo PISA con la
+versión vieja. Tras varios cambios seguidos, comprobar al final que la web
+sirve el último commit y, si no, lanzar otra vez el despliegue a mano.
+
+Una propuesta que Rubén aún no ha aprobado no va a `main` (se publicaría):
+se guarda en la rama `claude/serene-davinci-nckt1e`, que no se despliega.
+
 No hace falta pedir confirmación para el commit y el push a `main` de estos encargos.
 
 ## Web lanzada (25 de noviembre de 2026)
