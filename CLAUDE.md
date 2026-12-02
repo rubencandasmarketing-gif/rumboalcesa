@@ -12,6 +12,12 @@ Cada encargo que cambie la web termina publicado, sin que Rubén tenga que pedir
 4. Abrir la página cambiada en la web publicada, comprobar que se ve el
    cambio y dar a Rubén el enlace.
 
+Desde el 2 de diciembre de 2026 el push a `main` a veces NO arranca el
+despliegue. Si a los 2 minutos la web no sirve el commit nuevo, comprobar
+con `gh api "repos/rubencandasmarketing-gif/rumboalcesa/actions/runs?per_page=2"`
+y, si no hay ejecución para ese commit, lanzarla a mano:
+`gh api -X POST repos/rubencandasmarketing-gif/rumboalcesa/actions/workflows/339328977/dispatches -f ref=main`
+
 No hace falta pedir confirmación para el commit y el push a `main` de estos encargos.
 
 ## Web lanzada (25 de noviembre de 2026)
