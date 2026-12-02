@@ -18,6 +18,8 @@ caché) están en `CLAUDE.md`.
 Se aloja en **GitHub Pages**, con el dominio `rumboalcesa.es` (registrado en
 IONOS). Cada `push` a `main` lanza `.github/workflows/deploy-pages.yml`, que
 publica en un minuto.
+El workflow no publica un commit que ya no sea el último de `main` (por si
+GitHub lo arranca con retraso) y reintenta la publicación si falla a la primera.
 
 La web está **lanzada** desde el 25 de noviembre de 2026: se publica en la
 raíz del dominio y cada cambio sale directamente a la vista de todos.
