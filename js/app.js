@@ -127,8 +127,9 @@ function hoyISO() {
 function renderCabecera() {
   const p = CONFIG.patrocinadorPrincipal;
   const franja = p.activo
-    ? `<a href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
-         <img src="${esc(p.logo)}" alt="${esc(p.nombre)}, patrocinador principal">
+    ? `<a class="franja-patro" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
+         <span class="franja-patro__etq">Patrocinador principal</span>
+         <span class="patro-chip"><img src="${esc(p.logo)}" alt="${esc(p.nombre)}"></span>
        </a>`
     : `<a class="patro-placeholder--franja" href="${esc(mailtoPatrocinio())}">
          <b>Este espacio puede ser tuyo</b><span>· Patrocinador principal · ${esc(CONFIG.contactoPatrocinio)}</span>
@@ -280,8 +281,9 @@ function renderPie() {
   const f = CONFIG.federacion;
   const p = CONFIG.patrocinadorPrincipal;
   const cierre = p.activo
-    ? `<a href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
-         <img src="${esc(p.logo)}" alt="${esc(p.nombre)}" style="max-height:60px;width:auto">
+    ? `<a class="cierre-patro" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
+         <span class="cierre-patro__etq">Patrocinador principal</span>
+         <img src="${esc(p.logo)}" alt="${esc(p.nombre)}">
        </a>`
     : `<div class="patro-placeholder">
          <strong>Este espacio puede ser tuyo</strong>
@@ -921,7 +923,7 @@ function renderSeleccion(id) {
 function barraOfrecidoPor() {
   const p = CONFIG.patrocinadorPrincipal;
   const marca = p.activo
-    ? `<a class="ofrecido__marca" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
+    ? `<a class="ofrecido__marca patro-chip" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
          <img src="${esc(p.logo)}" alt="${esc(p.nombre)}">
        </a>`
     : `<span class="ofrecido__hueco">Tu logo aquí</span>`;
@@ -1132,11 +1134,10 @@ function renderPatrocinadores() {
   const p = CONFIG.patrocinadorPrincipal;
 
   const principal = p.activo
-    ? `<div class="patro-grid" style="grid-template-columns:1fr;max-width:420px">
-         <a href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
-           <img src="${esc(p.logo)}" alt="${esc(p.nombre)}" style="max-height:90px">
-         </a>
-       </div>`
+    ? `<a class="principal-patro" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
+         <img src="${esc(p.logo)}" alt="${esc(p.nombre)}">
+         <span>Patrocinador principal de la cobertura de las selecciones asturianas en el ${esc(CONFIG.edicion)}</span>
+       </a>`
     : `<div class="patro-placeholder">
          <strong>Patrocinador principal — espacio disponible</strong>
          <span>Presencia en la cabecera de todas las páginas, junto al reproductor de cada

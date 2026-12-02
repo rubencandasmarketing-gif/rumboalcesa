@@ -156,6 +156,11 @@ section { padding-block: var(--sp-8); }
 .franja-principal img { max-height: 30px; width: auto; }
 .franja-principal a { color: inherit; text-decoration: none; }
 .franja-principal a:hover { color: var(--amarillo); }
+/* Patrocinador principal en la franja: su logo, sobre blanco para que se lea */
+.franja-patro { display: inline-flex; align-items: center; gap: .7rem; }
+.franja-patro__etq { font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; color: var(--amarillo); }
+.patro-chip { display: inline-flex; align-items: center; background: #fff; border-radius: 6px; padding: .28rem .75rem; }
+.franja-principal .patro-chip img { max-height: 26px; display: block; }
 
 .cabecera {
   background: var(--rayas), var(--azul-700);
@@ -709,6 +714,7 @@ section { padding-block: var(--sp-8); }
   color: var(--amarillo);
 }
 .ofrecido__marca img { max-height: 46px; width: auto; display: block; }
+.ofrecido__marca.patro-chip { padding: .45rem 1rem; border-radius: 8px; }
 .ofrecido__hueco {
   display: inline-flex; align-items: center; min-height: 44px;
   padding: .5em 1.4em;
@@ -1453,6 +1459,21 @@ section { padding-block: var(--sp-8); }
 
 /* Cierre pre-pie (hueco 3 de 3) */
 .patro-cierre { background: var(--paper-2); padding-block: var(--sp-6); }
+/* Patrocinador principal en el cierre de cada página */
+.cierre-patro { display: grid; justify-items: center; gap: var(--sp-2); text-decoration: none; }
+.cierre-patro__etq { font: 700 var(--step--1)/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; color: var(--azul-800); }
+.cierre-patro img { width: min(100%, 360px); height: auto; transition: transform .25s var(--ease); }
+.cierre-patro:hover img { transform: scale(1.03); }
+/* Patrocinador principal en la página de patrocinadores */
+.principal-patro {
+  display: grid; justify-items: center; gap: var(--sp-2); text-align: center; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--amarillo);
+  border-radius: var(--r-md); padding: var(--sp-4) var(--sp-3); box-shadow: var(--shadow-md);
+  color: var(--muted); transition: box-shadow .2s var(--ease);
+}
+.principal-patro:hover { box-shadow: var(--shadow-lg); }
+.principal-patro img { width: min(100%, 460px); height: auto; }
+.principal-patro span { font-size: var(--step--1); max-width: 46ch; }
 
 /* =============================================================================
    SALA DEL DIRECTO
@@ -1466,7 +1487,7 @@ section { padding-block: var(--sp-8); }
   border-radius: var(--r-md);
   overflow: hidden;
 }
-.banner-patro img { max-height: 130px; width: auto; max-width: 100%; }
+.banner-patro img { max-height: 130px; width: auto; max-width: min(100%, 420px); padding: var(--sp-2); }
 .banner-patro--hueco {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: .25em; text-align: center; padding: var(--sp-2);

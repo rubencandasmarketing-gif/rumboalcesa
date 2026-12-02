@@ -68,13 +68,16 @@ export const CONFIG = {
     youtube: ""      // sin enlace al canal por decisión de Rubén; si se rellena, sale el icono en el pie
   },
 
-  // Con activo:false, los tres huecos muestran "Este espacio puede ser tuyo"
+  // Patrocinador principal: sale en la franja superior, en el cierre de cada
+  // página, en la página de patrocinadores y junto a cada directo (bajo el
+  // reproductor y en los dos banners de la sala). Con activo:false, esos
+  // huecos vuelven a ofrecerse ("Este espacio puede ser tuyo").
   patrocinadorPrincipal: {
-    activo: false,
-    nombre: "",
-    logo: "",        // p. ej. "img/patrocinadores/nombre.webp"
+    activo: true,
+    nombre: "Varsovia",
+    logo: "img/patrocinadores/varsovia.png",   // fondo transparente
     banner: "",      // creatividad ancha para la sala del directo (si falta, se usa el logo)
-    url: ""
+    url: "https://varsoviagijon.com/"
   }
 };
 
@@ -144,12 +147,6 @@ export const PATROCINADORES = [
     url: "https://www.hsanmiguel.com/",
     nivel: "",
     alto: true
-  },
-  {
-    nombre: "Varsovia",
-    logo: "img/patrocinadores/varsovia.png",
-    url: "https://varsoviagijon.com/",
-    nivel: ""
   },
   {
     nombre: "Deporte Asturiano",

@@ -158,6 +158,8 @@ hacerlo. Los números son los que se le dieron a él.
 
 31. Más presencia de los patrocinadores (pedido por Rubén el 23 de noviembre, aplazado). Opciones que se le dieron: (1) cinta de logos en movimiento en todas las páginas, también en la tienda; (2) «ofrecido por» con logos que rotan junto a la cuenta atrás, el próximo partido y la agenda; (3) banda de logos junto al reproductor en directo; (4) tira de logos en las imágenes al compartir; (5) vallas con logos en el juego; (6) un patrocinador por selección. Recomendación dada: 1 y 2. Falta que diga cuáles quiere y si todos pesan igual. Ojo: no restar valor al hueco del patrocinador principal.
 
+32. Patrocinador principal: Varsovia (desde el 2 de diciembre), con su logo en los seis huecos. Pendiente de valorar con Rubén, mirando varsoviagijon.com, si se le hace un banner propio o alguna imagen adaptada para la sala de directo (`patrocinadorPrincipal.banner`). «Se trata de tratarlos bien».
+
 **Después del lanzamiento**
 
 27. Cloudflare delante del dominio (cabeceras de seguridad y protección contra saturación). DECIDIDO: sí, pero DESPUÉS del lanzamiento, con calma. Es un cambio de DNS en IONOS, guiado paso a paso.
