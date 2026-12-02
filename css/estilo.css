@@ -1459,6 +1459,59 @@ section { padding-block: var(--sp-8); }
 
 /* Cierre pre-pie (hueco 3 de 3) */
 .patro-cierre { background: var(--paper-2); padding-block: var(--sp-6); }
+
+/* =============================================================================
+   PATROCINADOR PRINCIPAL CON SU MARCA (color y logo en blanco de datos.js)
+   ============================================================================= */
+/* Franja superior teñida con su color */
+.con-patro-marca .franja-principal {
+  background: var(--grano), linear-gradient(90deg, var(--patro-osc), var(--patro) 50%, var(--patro-osc));
+  color: #fff;
+}
+.con-patro-marca .franja-patro__etq { color: rgba(255, 255, 255, .86); }
+.franja-patro__logo { max-height: 30px; width: auto; display: block; transition: transform .2s var(--ease); }
+.franja-patro:hover .franja-patro__logo { transform: scale(1.05); }
+.con-patro-marca .franja-principal .contenedor { min-height: 50px; }
+
+/* Pieza de marca: cierre de página, página de patrocinadores y sala de directo */
+.con-patro-marca .patro-cierre { background: none; padding-block: var(--sp-6); }
+.marca-patro {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; justify-items: center; gap: var(--sp-2); text-align: center; text-decoration: none;
+  width: min(100%, 860px); margin-inline: auto;
+  padding: var(--sp-6) var(--sp-3);
+  color: #fff; border-radius: var(--r-md);
+  background: var(--grano), radial-gradient(120% 140% at 50% 0%, var(--patro), var(--patro-osc));
+  box-shadow: var(--shadow-lg);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+/* Diagonal de la casa, en claro, para unir su marca con la de la web */
+.marca-patro::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(82deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 18px);
+}
+.marca-patro::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 120px; height: 5px;
+  background: var(--amarillo); transform: translateX(-50%) skewX(var(--skew));
+}
+.marca-patro:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -18px rgba(94, 11, 18, .7); }
+.marca-patro__etq { font: 700 var(--step--1)/1 var(--font-body); text-transform: uppercase; letter-spacing: .18em; color: var(--amarillo); }
+.marca-patro__logo { width: min(86%, 440px); height: auto; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .28)); }
+.marca-patro__lema { font: 600 var(--step-0)/1.3 var(--font-display); text-transform: uppercase; letter-spacing: .14em; color: rgba(255, 255, 255, .88); }
+.marca-patro__cta {
+  margin-top: .3rem; padding: .6em 1.3em; border-radius: var(--r-full);
+  border: 1.5px solid rgba(255, 255, 255, .6); font: 700 var(--step--1)/1 var(--font-body);
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.marca-patro:hover .marca-patro__cta { background: #fff; color: var(--patro-osc); border-color: #fff; }
+.marca-patro--compacta { padding: var(--sp-3) var(--sp-3); gap: .6rem; width: 100%; box-shadow: var(--shadow-md); }
+.marca-patro--compacta .marca-patro__logo { width: min(70%, 300px); }
+.marca-patro--compacta .marca-patro__cta { display: none; }
+/* Barra bajo el vídeo y aviso junto al reproductor, con su color */
+.ofrecido--marca { background: var(--grano), linear-gradient(90deg, var(--patro-osc), var(--patro), var(--patro-osc)); }
+.ofrecido--marca .ofrecido__marca img { max-height: 44px; }
+.patro-reproductor--marca { background: var(--patro); color: rgba(255, 255, 255, .88); border-top: 0; }
+.patro-reproductor--marca img { max-height: 30px; }
 /* Patrocinador principal en el cierre de cada página */
 .cierre-patro { display: grid; justify-items: center; gap: var(--sp-2); text-decoration: none; }
 .cierre-patro__etq { font: 700 var(--step--1)/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; color: var(--azul-800); }

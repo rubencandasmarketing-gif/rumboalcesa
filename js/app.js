@@ -124,12 +124,26 @@ function hoyISO() {
 
 /* --- Cabecera y pie (comunes a todas las páginas) -------------------------- */
 
+/** Con color de marca y logo claro, el patrocinador principal viste sus espacios
+    con su identidad en lugar de salir como un logo suelto. */
+function patroConMarca() {
+  const p = CONFIG.patrocinadorPrincipal;
+  return Boolean(p.activo && p.color && p.logoClaro);
+}
+
 function renderCabecera() {
   const p = CONFIG.patrocinadorPrincipal;
+  if (patroConMarca()) {
+    document.documentElement.style.setProperty("--patro", p.color);
+    document.documentElement.style.setProperty("--patro-osc", p.colorOscuro || p.color);
+    document.body.classList.add("con-patro-marca");
+  }
   const franja = p.activo
     ? `<a class="franja-patro" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
          <span class="franja-patro__etq">Patrocinador principal</span>
-         <span class="patro-chip"><img src="${esc(p.logo)}" alt="${esc(p.nombre)}"></span>
+         ${patroConMarca()
+           ? `<img class="franja-patro__logo" src="${esc(p.logoClaro)}" alt="${esc(p.nombre)}">`
+           : `<span class="patro-chip"><img src="${esc(p.logo)}" alt="${esc(p.nombre)}"></span>`}
        </a>`
     : `<a class="patro-placeholder--franja" href="${esc(mailtoPatrocinio())}">
          <b>Este espacio puede ser tuyo</b><span>· Patrocinador principal · ${esc(CONFIG.contactoPatrocinio)}</span>
@@ -277,11 +291,27 @@ function contactoPatrocinioHTML() {
   return `<a class="patro-placeholder__contacto" href="${esc(mailtoPatrocinio())}">Escríbenos a ${esc(CONFIG.contactoPatrocinio)}</a>`;
 }
 
+/** Pieza de marca del patrocinador principal: su color, su logo en blanco, su
+    lema y una llamada a conocerlo. Se usa en el cierre de cada página, en la
+    página de patrocinadores y en los banners de la sala de directo. */
+function tarjetaMarca({ etiqueta = "Patrocinador principal", compacta = false } = {}) {
+  const p = CONFIG.patrocinadorPrincipal;
+  return `
+    <a class="marca-patro${compacta ? " marca-patro--compacta" : ""}" href="${esc(p.url)}" rel="sponsored noopener" target="_blank"
+       aria-label="${esc(p.nombre)}, ${esc(etiqueta.toLowerCase())}">
+      <span class="marca-patro__etq">${esc(etiqueta)}</span>
+      <img class="marca-patro__logo" src="${esc(p.logoClaro)}" alt="${esc(p.nombre)}">
+      ${p.lema ? `<span class="marca-patro__lema">${esc(p.lema)}</span>` : ""}
+      <span class="marca-patro__cta">Conoce ${esc(p.nombre)}<span aria-hidden="true"> →</span></span>
+    </a>`;
+}
+
 function renderPie() {
   const f = CONFIG.federacion;
   const p = CONFIG.patrocinadorPrincipal;
   const cierre = p.activo
-    ? `<a class="cierre-patro" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
+    ? patroConMarca() ? tarjetaMarca({ etiqueta: "Patrocinador principal" })
+    : `<a class="cierre-patro" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
          <span class="cierre-patro__etq">Patrocinador principal</span>
          <img src="${esc(p.logo)}" alt="${esc(p.nombre)}">
        </a>`
@@ -472,8 +502,8 @@ function tarjetaPartido(partido, sel, { conSeleccion = false, sinReproductor = f
 function reproductor(partido, { conPatro = true } = {}) {
   const p = CONFIG.patrocinadorPrincipal;
   const patroBloque = p.activo
-    ? `<div class="patro-reproductor"><span>Directo ofrecido por</span>
-         <a href="${esc(p.url)}" rel="sponsored noopener" target="_blank"><img src="${esc(p.logo)}" alt="${esc(p.nombre)}"></a>
+    ? `<div class="patro-reproductor${patroConMarca() ? " patro-reproductor--marca" : ""}"><span>Directo ofrecido por</span>
+         <a href="${esc(p.url)}" rel="sponsored noopener" target="_blank"><img src="${esc(patroConMarca() ? p.logoClaro : p.logo)}" alt="${esc(p.nombre)}"></a>
        </div>`
     : `<div class="patro-reproductor">
          <span class="patro-placeholder--inline patro-placeholder">
@@ -923,12 +953,12 @@ function renderSeleccion(id) {
 function barraOfrecidoPor() {
   const p = CONFIG.patrocinadorPrincipal;
   const marca = p.activo
-    ? `<a class="ofrecido__marca patro-chip" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
-         <img src="${esc(p.logo)}" alt="${esc(p.nombre)}">
+    ? `<a class="ofrecido__marca${patroConMarca() ? "" : " patro-chip"}" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
+         <img src="${esc(patroConMarca() ? p.logoClaro : p.logo)}" alt="${esc(p.nombre)}">
        </a>`
     : `<span class="ofrecido__hueco">Tu logo aquí</span>`;
   return `
-    <div class="ofrecido">
+    <div class="ofrecido${patroConMarca() ? " ofrecido--marca" : ""}">
       <span class="ofrecido__etiqueta">Partido ofrecido por</span>
       ${marca}
     </div>`;
@@ -936,6 +966,7 @@ function barraOfrecidoPor() {
 
 function bannerPatrocinador() {
   const p = CONFIG.patrocinadorPrincipal;
+  if (patroConMarca() && !p.banner) return tarjetaMarca({ etiqueta: "Directo ofrecido por", compacta: true });
   if (p.activo) {
     const creatividad = p.banner || p.logo;
     return `
@@ -1134,7 +1165,8 @@ function renderPatrocinadores() {
   const p = CONFIG.patrocinadorPrincipal;
 
   const principal = p.activo
-    ? `<a class="principal-patro" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
+    ? patroConMarca() ? tarjetaMarca({ etiqueta: `Patrocinador principal · ${CONFIG.edicion}` })
+    : `<a class="principal-patro" href="${esc(p.url)}" rel="sponsored noopener" target="_blank">
          <img src="${esc(p.logo)}" alt="${esc(p.nombre)}">
          <span>Patrocinador principal de la cobertura de las selecciones asturianas en el ${esc(CONFIG.edicion)}</span>
        </a>`
