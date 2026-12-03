@@ -656,10 +656,10 @@ function renderPortada() {
           <p class="proximo__fecha">${fechaLarga(dia)}</p>
           <ul class="proximo__lista">
             ${deEseDia.map(({ partido, sel }) => `
-            <li><a href="${sel.id}.html">
-              <span class="proximo__sel">${esc(sel.categoria)} ${sel.genero === "Masculina" ? "M" : "F"}</span>
-              <span class="proximo__cruce">Asturias – ${esc(partido.rival)}</span>
+            <li><a class="${partido.hora ? "" : "proximo__sin-hora"}" href="${sel.id}.html">
               ${partido.hora ? `<span class="proximo__hora">${esc(partido.hora)}</span>` : ""}
+              <span class="proximo__sel">${esc(nombreSeleccion(sel))}</span>
+              <span class="proximo__cruce">Asturias – ${esc(partido.rival)}</span>
             </a></li>`).join("")}
           </ul>
         </div>

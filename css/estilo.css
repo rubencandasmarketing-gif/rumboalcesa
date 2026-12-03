@@ -806,23 +806,30 @@ section { padding-block: var(--sp-8); }
 .proximo__detalle { margin: .25rem 0 0; color: var(--azul-100); }
 .proximo__lista {
   list-style: none; margin: var(--sp-2) 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .4rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: .45rem;
 }
+/* Cada partido: la hora a la izquierda; a su derecha, la selección encima y el
+   cruce debajo, siempre en una línea. Todas las casillas miden lo mismo. */
 .proximo__lista a {
-  display: grid; grid-template-columns: 5em minmax(0, 1fr) auto; gap: .6rem; align-items: baseline;
-  padding: .5rem .7rem; border-radius: var(--r-sm);
+  display: grid; grid-template-columns: 3.4em minmax(0, 1fr); column-gap: .8rem; row-gap: .1rem;
+  grid-template-areas: "hora sel" "hora cruce"; align-items: center;
+  height: 100%; padding: .55rem .8rem; border-radius: var(--r-sm);
   background: rgba(255, 255, 255, .09); color: #fff; text-decoration: none;
+  border-left: 3px solid var(--amarillo);
   transition: background .2s var(--ease);
 }
+.proximo__lista a.proximo__sin-hora { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sel" "cruce"; }
 .proximo__lista a:hover, .proximo__lista a:focus-visible { background: rgba(255, 255, 255, .18); }
-.proximo__sel { font: 700 .72rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--amarillo); }
-.proximo__cruce { font: 600 var(--step-0)/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .015em; }
-.proximo__hora { font: 700 var(--step-0)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.proximo__hora { grid-area: hora; font: 700 var(--step-1)/1 var(--font-display); font-variant-numeric: tabular-nums; color: #fff; }
+.proximo__sel { grid-area: sel; font: 700 .7rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--amarillo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proximo__cruce { grid-area: cruce; font: 600 var(--step-0)/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 620px) {
   .proximo__caja { grid-template-columns: 1fr; gap: var(--sp-2); padding: var(--sp-2); }
   .proximo__cuenta { justify-self: start; grid-auto-flow: column; align-items: baseline; gap: .4rem; min-width: 0; padding: .5rem 1rem; }
   .proximo__num { font-size: var(--step-3); }
   .proximo__lista { grid-template-columns: 1fr; }
+  /* En una sola columna, un nombre largo puede ocupar dos líneas: mejor que cortarlo */
+  .proximo__cruce { white-space: normal; overflow: visible; }
 }
 
 /* =============================================================================
