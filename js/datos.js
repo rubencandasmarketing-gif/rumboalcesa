@@ -104,6 +104,33 @@ export const SEDES = [
   { id: "malgrat",     nombre: "Malgrat de Mar",      municipio: "Malgrat de Mar", direccion: "", mapa: "" }
 ];
 
+/* --- AMISTOSOS DE PREPARACIÓN --------------------------------------------- */
+/* Partidos de preparación antes del CESA (noticias de fbmpa.es). Van aparte
+   del calendario del campeonato: no entran en la agenda ni en la cuenta atrás.
+   Salen en la portada y en la página de cada selección, y desaparecen solos
+   al día siguiente de jugarse. 'local: false' cuando Asturias juega fuera
+   (se pinta "Rival – Asturias"). 'seleccion' es el id de SELECCIONES. */
+export const AMISTOSOS = [
+  // Lunes 7 de diciembre de 2026 — Asturias – Galicia
+  { fecha: "2026-12-07", hora: "12:00", seleccion: "juvenil-femenina",  rival: "Galicia", local: true,
+    lugar: "Polideportivo Municipal de Pola de Laviana", municipio: "Pola de Laviana" },
+  { fecha: "2026-12-07", hora: "13:30", seleccion: "juvenil-masculina", rival: "Galicia", local: true,
+    lugar: "Polideportivo Municipal de Pola de Laviana", municipio: "Pola de Laviana" },
+  // Martes 8 de diciembre de 2026 — Castilla y León – Asturias
+  { fecha: "2026-12-08", hora: "10:00", seleccion: "infantil-masculina", rival: "Castilla y León", local: false,
+    lugar: "Polideportivo Antonio Sánchez del Valle", municipio: "Santa Lucía de Gordón" },
+  { fecha: "2026-12-08", hora: "11:30", seleccion: "cadete-masculina",   rival: "Castilla y León", local: false,
+    lugar: "Polideportivo Antonio Sánchez del Valle", municipio: "Santa Lucía de Gordón" },
+  { fecha: "2026-12-08", hora: "13:15", seleccion: "juvenil-masculina",  rival: "Castilla y León", local: false,
+    lugar: "Polideportivo Antonio Sánchez del Valle", municipio: "Santa Lucía de Gordón" },
+  { fecha: "2026-12-08", hora: "10:45", seleccion: "cadete-femenina",    rival: "Castilla y León", local: false,
+    lugar: "Pabellón C.H.F.", municipio: "León" },
+  { fecha: "2026-12-08", hora: "11:30", seleccion: "infantil-femenina",  rival: "Castilla y León", local: false,
+    lugar: "Pabellón Hispánico", municipio: "León" },
+  { fecha: "2026-12-08", hora: "12:30", seleccion: "juvenil-femenina",   rival: "Castilla y León", local: false,
+    lugar: "Pabellón C.H.F.", municipio: "León" }
+];
+
 /* --- PATROCINADORES (todos los niveles) ---------------------------------- */
 /* 'nivel' queda listo para cuando la federación defina los niveles.
    'fondo' solo hace falta cuando el logo trae su propio color de fondo

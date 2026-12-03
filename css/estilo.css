@@ -789,6 +789,28 @@ section { padding-block: var(--sp-8); }
   color: #fff; border-radius: var(--r-md); padding: var(--sp-3);
   box-shadow: var(--shadow-lg);
 }
+/* Amistosos de preparación: una tarjeta por día y localidad */
+.amistosos { padding-bottom: 0; }
+.amistosos--sel { margin-top: var(--sp-6); }
+.amistosos__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--sp-2); align-items: start; }
+.amistoso { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--amarillo); border-radius: var(--r-md); box-shadow: var(--shadow-md); overflow: hidden; }
+.amistoso__cab { padding: var(--sp-2) var(--sp-2) .8rem; }
+.amistoso__dia { margin: 0 0 .3rem; font: 700 .72rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--azul-800); }
+.amistoso__sitio { margin: 0; font: 700 var(--step-1)/1.05 var(--font-display); text-transform: uppercase; color: var(--azul-900); }
+.amistoso__lugar { margin: .25rem 0 0; font-size: var(--step--1); color: var(--muted); }
+.amistoso__lista { list-style: none; margin: 0; padding: 0; }
+.amistoso__fila {
+  display: grid; grid-template-columns: 3.4em minmax(0, 1fr); column-gap: .8rem; row-gap: .1rem; align-items: center;
+  padding: .6rem var(--sp-2); border-top: 1px solid var(--line); color: var(--ink); text-decoration: none;
+}
+a.amistoso__fila { transition: background .2s var(--ease); }
+a.amistoso__fila:hover, a.amistoso__fila:focus-visible { background: var(--azul-50); }
+.amistoso__hora { grid-row: 1 / span 3; font: 700 var(--step-1)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--azul-800); }
+.amistoso__sel, .amistoso__cruce, .amistoso__pab { grid-column: 2; }
+.amistoso__sel { font: 700 .7rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--azul-700); }
+.amistoso__cruce { font: 600 var(--step-0)/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .015em; }
+.amistoso__pab { font-size: var(--step--1); color: var(--muted); }
+
 .proximo__caja--sel { margin-bottom: var(--sp-3); box-shadow: var(--shadow-md); }
 .proximo__cuenta {
   display: grid; justify-items: center; align-content: center; min-width: 6.2rem;

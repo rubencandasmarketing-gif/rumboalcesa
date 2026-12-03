@@ -6,7 +6,7 @@
    data-seleccion="juvenil-masculina".
    ============================================================================= */
 
-import { CONFIG, SEDES, PATROCINADORES, SELECCIONES } from "./datos.js";
+import { CONFIG, SEDES, PATROCINADORES, SELECCIONES, AMISTOSOS } from "./datos.js";
 
 /* Modo estático: con ?static en la URL no se arranca ningún temporizador, para
    herramientas de revisión y captura que exigen la página en reposo. El render,
@@ -626,6 +626,49 @@ document.addEventListener("click", e => {
   if (b) renderAgendaDia(b.dataset.fecha);
 });
 
+/** Amistosos de preparación aún por jugar (de hoy en adelante), agrupados por
+    día y localidad. Con idSeleccion, solo los de esa selección. Si no queda
+    ninguno, devuelve "" y el bloque no sale. */
+function amistososHTML(idSeleccion = "") {
+  const hoy = hoyISO();
+  const lista = AMISTOSOS
+    .filter(a => a.fecha >= hoy && (!idSeleccion || a.seleccion === idSeleccion))
+    .sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  if (!lista.length) return "";
+  const grupos = new Map();
+  lista.forEach(a => {
+    const k = a.fecha + "|" + a.municipio;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push(a);
+  });
+  const tarjetas = [...grupos.values()].map(g => {
+    const unLugar = g.every(a => a.lugar === g[0].lugar);
+    return `
+      <article class="amistoso">
+        <header class="amistoso__cab">
+          <p class="amistoso__dia">${fechaLarga(g[0].fecha)} · ${esc(textoFaltan(diasHasta(g[0].fecha)))}</p>
+          <h3 class="amistoso__sitio">${esc(g[0].municipio)}</h3>
+          ${unLugar ? `<p class="amistoso__lugar">${esc(g[0].lugar)}</p>` : ""}
+        </header>
+        <ul class="amistoso__lista">
+          ${g.map(a => {
+            const sel = SELECCIONES.find(s => s.id === a.seleccion);
+            const cruce = a.local ? `Asturias – ${esc(a.rival)}` : `${esc(a.rival)} – Asturias`;
+            const dentro = `
+              <span class="amistoso__hora">${esc(a.hora)}</span>
+              <span class="amistoso__sel">${esc(sel ? nombreSeleccion(sel) : "")}</span>
+              <span class="amistoso__cruce">${cruce}</span>
+              ${unLugar ? "" : `<span class="amistoso__pab">${esc(a.lugar)}</span>`}`;
+            return idSeleccion || !sel
+              ? `<li><div class="amistoso__fila">${dentro}</div></li>`
+              : `<li><a class="amistoso__fila" href="${sel.id}.html">${dentro}</a></li>`;
+          }).join("")}
+        </ul>
+      </article>`;
+  }).join("");
+  return `<div class="amistosos__rejilla">${tarjetas}</div>`;
+}
+
 function renderPortada() {
   const main = $("main");
   const hoy = hoyISO();
@@ -666,6 +709,15 @@ function renderPortada() {
       </div>
     </section>`;
   }
+
+  // --- Amistosos de preparación (aparte del calendario del campeonato) ---
+  const amis = amistososHTML();
+  const amistososPortada = amis ? `
+    <section class="contenedor amistosos" id="amistosos" aria-labelledby="t-amis">
+      <p class="eyebrow">Antes del campeonato</p>
+      <h2 id="t-amis">Amistosos de preparación</h2>
+      ${amis}
+    </section>` : "";
 
   // --- Agenda: todos los partidos agrupados por día ---
   AGENDA = new Map();
@@ -729,6 +781,7 @@ function renderPortada() {
 
     ${directoHTML}
     ${proximaHTML}
+    ${amistososPortada}
 
     <section class="seccion-selecciones" id="selecciones" aria-labelledby="t-sel">
       <div class="contenedor">
@@ -787,6 +840,7 @@ function renderSeleccion(id) {
   // Próximo partido de esta selección, con cuenta atrás
   const sig = porJugar(sel.partidos.map(p => ({ partido: p, sel })))
     .find(t => !emisionActiva(t.partido));
+  const amistososSel = amistososHTML(sel.id);
   const proximoSel = sig ? `
       <div class="proximo__caja proximo__caja--sel">
         <div class="proximo__cuenta" aria-hidden="true">${cuentaAtrasHTML(diasHasta(sig.partido.fecha))}</div>
@@ -924,6 +978,12 @@ function renderSeleccion(id) {
       <h2 id="t-cal">Partidos</h2>
       ${proximoSel}
       <div style="display:grid;gap:var(--sp-3)">${calendario}</div>
+      ${amistososSel ? `
+      <div class="amistosos--sel">
+        <p class="eyebrow">Antes del campeonato</p>
+        <h3>Amistosos de preparación</h3>
+        ${amistososSel}
+      </div>` : ""}
     </section>
 
     <section class="contenedor" aria-labelledby="t-conv">
