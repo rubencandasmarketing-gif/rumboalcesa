@@ -196,6 +196,14 @@ export const PATROCINADORES = [
     url: "https://deporteasturiano.org/",
     nivel: "",
     fondo: "#0119A9"
+  },
+  {
+    // Logo recortado de su banner (PDF "ACADEMIA AYALA-1"): la marca sobre su azul
+    nombre: "Academia Ayala",
+    logo: "img/patrocinadores/academia-ayala.png",
+    url: "",
+    nivel: "",
+    fondo: "#00247D"
   }
 ];
 
