@@ -201,7 +201,7 @@ export const PATROCINADORES = [
     // Logo recortado de su banner (PDF "ACADEMIA AYALA-1"): la marca sobre su azul
     nombre: "Academia Ayala",
     logo: "img/patrocinadores/academia-ayala.png",
-    url: "",
+    url: "https://www.instagram.com/academia_ayala/",   // su web no carga: se enlaza su Instagram
     nivel: "",
     fondo: "#00247D"
   }
