@@ -593,7 +593,7 @@ function filaAgenda({ partido, sel }) {
     estado = `<span class="badge-enjuego">En juego</span>`;
   } else {
     estado = sede
-      ? `<span class="agenda-fila__sede">${esc(sede.municipio)}</span>`
+      ? `<span class="agenda-fila__sede"><span class="agenda-fila__sede-larga">${esc(sede.nombre)}</span><span class="agenda-fila__sede-corta">${esc(sede.municipio)}</span></span>`
       : `<span class="agenda-fila__sede agenda-fila__sede--pendiente">Sede por confirmar</span>`;
   }
   // La fila deja de ser un <a> envolvente: dentro va el botón de directo, y un

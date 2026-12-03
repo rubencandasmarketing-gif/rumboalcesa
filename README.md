@@ -150,7 +150,7 @@ hacerlo. Los números son los que se le dieron a él.
 
 **Contenido que falta**
 
-9. Horas y sedes de los 14 partidos. EN ESPERA: lo irá pasando la organización; no preguntar, cargarlo cuando Rubén lo mande.
+9. Horas y pistas de los 15 partidos de la fase de grupos: CARGADAS (calendario de la organización, 3 de diciembre). Falta el nombre y la dirección de cada pabellón para enlazar el mapa. EN ESPERA: cargarlo cuando Rubén lo mande.
 10. Partidos del 5 al 8 de enero (cruces y fase final) y enlaces a los directos. EN ESPERA: igual que el 9.
 17. Camiseta de juego Selección: sigue «Próximamente», sin precio. APARCADO: la tienda se queda como está hasta que haya más información.
 

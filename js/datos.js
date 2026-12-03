@@ -21,14 +21,16 @@
    youtubeId es SOLO el identificador, no la URL completa:
    https://www.youtube.com/watch?v=dQw4w9WgXcQ  →  youtubeId: "dQw4w9WgXcQ"
 
-   Calendario de la fase de grupos: hoja "CALENDARIOS CESA 27" (rival de
-   cada día, del 3 al 4-5 de enero de 2027). Horas y sedes, por confirmar:
-   con hora: "" la web pone "Hora por confirmar" (y el partido nunca se marca
-   "en juego" solo) y con sede: "" pone "Sede por confirmar". Los cruces y la fase final (hasta el 8 de
+   Calendario de la fase de grupos: escaneo "CALENDARIOS CESA" de la
+   organización (3 de diciembre de 2026), con rival, hora y pista de cada
+   partido del 3 al 5 de enero de 2027. Si falta un dato: con hora: "" la web
+   pone "Hora por confirmar" (y el partido nunca se marca "en juego" solo) y
+   con sede: "" pone "Sede por confirmar". Las horas, siempre con dos cifras
+   ("09:30"), para que los partidos se ordenen bien. Los cruces y la fase final (hasta el 8 de
    enero) se añaden cuando se conozcan los rivales.
    Cada partido sigue este formato (sede: id de SEDES):
      { id: "im-j1", fecha: "2027-01-03", hora: "10:00", fase: "Fase de grupos — J1",
-       rival: "La Rioja", sede: "",
+       rival: "La Rioja", sede: "blanes-2",
        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
    ============================================================================= */
 
@@ -86,12 +88,21 @@ export const CONFIG = {
 };
 
 /* --- SEDES --------------------------------------------------------------- */
-/* Pendientes de confirmar: con sede: "" el partido pone "Sede por confirmar".
-   Cuando se publiquen, añadir aquí cada sede y enlazarla desde el partido por
-   su id (sede: "id"). Con mapa, el nombre enlaza a Google Maps.
-     { id: "pabellon-1", nombre: "Pabellón ...", municipio: "...",
-       direccion: "", mapa: "https://maps.google.com/?q=..." } */
-export const SEDES = [];
+/* Localidad y pista de cada partido, tal como vienen en el calendario de la
+   organización (escaneo "CALENDARIOS CESA", 3 de diciembre de 2026). No trae
+   nombre de pabellón ni dirección: cuando se sepan, rellenar direccion y mapa
+   (con mapa, el nombre enlaza a Google Maps). Los partidos enlazan por id.
+   Con sede: "" un partido pone "Sede por confirmar". */
+export const SEDES = [
+  { id: "blanes-1",    nombre: "Blanes · Pista 1",    municipio: "Blanes",         direccion: "", mapa: "" },
+  { id: "blanes-2",    nombre: "Blanes · Pista 2",    municipio: "Blanes",         direccion: "", mapa: "" },
+  { id: "blanes-3",    nombre: "Blanes · Pista 3",    municipio: "Blanes",         direccion: "", mapa: "" },
+  { id: "blanes-4",    nombre: "Blanes · Pista 4",    municipio: "Blanes",         direccion: "", mapa: "" },
+  { id: "blanes-roja", nombre: "Blanes · Pista Roja", municipio: "Blanes",         direccion: "", mapa: "" },
+  { id: "lloret",      nombre: "Lloret de Mar",       municipio: "Lloret de Mar",  direccion: "", mapa: "" },
+  { id: "lloret-2",    nombre: "Lloret de Mar · Pista 2", municipio: "Lloret de Mar", direccion: "", mapa: "" },
+  { id: "malgrat",     nombre: "Malgrat de Mar",      municipio: "Malgrat de Mar", direccion: "", mapa: "" }
+];
 
 /* --- PATROCINADORES (todos los niveles) ---------------------------------- */
 /* 'nivel' queda listo para cuando la federación defina los niveles.
@@ -215,14 +226,14 @@ export const SELECCIONES = [
       { nombre: "Javier Suárez del Valle", club: "Real Grupo de Cultura Covadonga", foto: "img/jugadores/infantil-masculina/javier-suarez-del-valle.webp" }
     ],
     partidos: [
-      { id: "im-j1", fecha: "2027-01-03", hora: "", fase: "Fase de grupos — J1",
-        rival: "La Rioja", sede: "",
+      { id: "im-j1", fecha: "2027-01-03", hora: "15:45", fase: "Fase de grupos — J1",
+        rival: "La Rioja", sede: "blanes-2",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "im-j2", fecha: "2027-01-04", hora: "", fase: "Fase de grupos — J2",
-        rival: "Melilla", sede: "",
+      { id: "im-j2", fecha: "2027-01-04", hora: "09:30", fase: "Fase de grupos — J2",
+        rival: "Melilla", sede: "blanes-roja",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "im-j3", fecha: "2027-01-04", hora: "", fase: "Fase de grupos — J3",
-        rival: "Canarias", sede: "",
+      { id: "im-j3", fecha: "2027-01-04", hora: "17:30", fase: "Fase de grupos — J3",
+        rival: "Canarias", sede: "lloret",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
     ]
   },
@@ -267,14 +278,14 @@ export const SELECCIONES = [
       { nombre: "Sara Fernández García", club: "Siero Deportivo Balonmano", foto: "img/jugadores/infantil-femenina/sara-fernandez-garcia.webp" }
     ],
     partidos: [
-      { id: "if-j1", fecha: "2027-01-03", hora: "", fase: "Fase de grupos — J1",
-        rival: "Región de Murcia", sede: "",
+      { id: "if-j1", fecha: "2027-01-03", hora: "11:15", fase: "Fase de grupos — J1",
+        rival: "Región de Murcia", sede: "blanes-3",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "if-j2", fecha: "2027-01-04", hora: "", fase: "Fase de grupos — J2",
-        rival: "Baleares", sede: "",
+      { id: "if-j2", fecha: "2027-01-04", hora: "09:30", fase: "Fase de grupos — J2",
+        rival: "Baleares", sede: "blanes-4",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "if-j3", fecha: "2027-01-04", hora: "", fase: "Fase de grupos — J3",
-        rival: "Ceuta", sede: "",
+      { id: "if-j3", fecha: "2027-01-04", hora: "19:15", fase: "Fase de grupos — J3",
+        rival: "Ceuta", sede: "blanes-1",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
     ]
   },
@@ -319,11 +330,11 @@ export const SELECCIONES = [
       { nombre: "Héctor Muñiz Chimeno", club: "Real Grupo de Cultura Covadonga", foto: "img/jugadores/cadete-masculina/hector-muniz-chimeno.webp" }
     ],
     partidos: [
-      { id: "cm-j1", fecha: "2027-01-03", hora: "", fase: "Fase de grupos — J1",
-        rival: "Navarra", sede: "",
+      { id: "cm-j1", fecha: "2027-01-03", hora: "09:30", fase: "Fase de grupos — J1",
+        rival: "Navarra", sede: "blanes-3",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "cm-j2", fecha: "2027-01-04", hora: "", fase: "Fase de grupos — J2",
-        rival: "Extremadura", sede: "",
+      { id: "cm-j2", fecha: "2027-01-04", hora: "15:45", fase: "Fase de grupos — J2",
+        rival: "Extremadura", sede: "blanes-1",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
     ]
   },
@@ -368,11 +379,11 @@ export const SELECCIONES = [
       { nombre: "Reyes Fernández Roces", club: "Siero Deportivo Balonmano", foto: "img/jugadores/cadete-femenina/reyes-fernandez-roces.webp" }
     ],
     partidos: [
-      { id: "cf-j1", fecha: "2027-01-03", hora: "", fase: "Fase de grupos — J1",
-        rival: "Cantabria", sede: "",
+      { id: "cf-j1", fecha: "2027-01-03", hora: "09:30", fase: "Fase de grupos — J1",
+        rival: "Cantabria", sede: "malgrat",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "cf-j2", fecha: "2027-01-04", hora: "", fase: "Fase de grupos — J2",
-        rival: "La Rioja", sede: "",
+      { id: "cf-j2", fecha: "2027-01-03", hora: "19:15", fase: "Fase de grupos — J2",
+        rival: "La Rioja", sede: "blanes-4",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
     ]
   },
@@ -417,11 +428,11 @@ export const SELECCIONES = [
       { nombre: "Leo Cardeli Rodríguez", club: "Real Grupo de Cultura Covadonga", foto: "img/jugadores/juvenil-masculina/leo-cardeli-rodriguez.webp" }
     ],
     partidos: [
-      { id: "jm-j1", fecha: "2027-01-03", hora: "", fase: "Fase de grupos — J1",
-        rival: "Cantabria", sede: "",
+      { id: "jm-j1", fecha: "2027-01-03", hora: "17:30", fase: "Fase de grupos — J1",
+        rival: "Cantabria", sede: "blanes-3",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "jm-j2", fecha: "2027-01-04", hora: "", fase: "Fase de grupos — J2",
-        rival: "Canarias", sede: "",
+      { id: "jm-j2", fecha: "2027-01-04", hora: "19:15", fase: "Fase de grupos — J2",
+        rival: "Canarias", sede: "lloret-2",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
     ]
   },
@@ -465,14 +476,14 @@ export const SELECCIONES = [
       { nombre: "Sara García Alonso", club: "Siero Deportivo Balonmano", foto: "img/jugadores/juvenil-femenina/sara-garcia-alonso.webp" }
     ],
     partidos: [
-      { id: "jf-j1", fecha: "2027-01-03", hora: "", fase: "Fase de grupos — J1",
-        rival: "Canarias", sede: "",
+      { id: "jf-j1", fecha: "2027-01-03", hora: "13:00", fase: "Fase de grupos — J1",
+        rival: "Canarias", sede: "blanes-2",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "jf-j2", fecha: "2027-01-04", hora: "", fase: "Fase de grupos — J2",
-        rival: "Cantabria", sede: "",
+      { id: "jf-j2", fecha: "2027-01-04", hora: "13:00", fase: "Fase de grupos — J2",
+        rival: "Cantabria", sede: "blanes-1",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
-      { id: "jf-j3", fecha: "2027-01-05", hora: "", fase: "Fase de grupos — J3",
-        rival: "Región de Murcia", sede: "",
+      { id: "jf-j3", fecha: "2027-01-05", hora: "09:30", fase: "Fase de grupos — J3",
+        rival: "Región de Murcia", sede: "blanes-1",
         estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
     ]
   }
