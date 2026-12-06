@@ -236,7 +236,7 @@ export const SELECCIONES = [
     staff: [
       { rol: "Director deportivo", nombre: "Jorge Martínez Martínez", foto: "" },
       { rol: "Entrenador", nombre: "Sergio Bao Nicieza", foto: "" },
-      { rol: "Entrenador", nombre: "Rubén Rozada Doval", foto: "" },
+      { rol: "Entrenador", nombre: "Rubén Rozada Doval", foto: "img/staff/ruben-rozada-doval.webp" },
       { rol: "Entrenador de porteros", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
       { rol: "Delegado", nombre: "Eduardo Valdés Menéndez", foto: "" },
@@ -438,7 +438,7 @@ export const SELECCIONES = [
       { rol: "Director deportivo", nombre: "Jorge Martínez Martínez", foto: "" },
       { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "" },
       { rol: "Entrenador", nombre: "Ángel C. Perianes Gutiérrez", foto: "img/staff/angel-c-perianes-gutierrez.webp" },
-      { rol: "Entrenador", nombre: "Samuel Tang Martínez Igual", foto: "" },
+      { rol: "Entrenador", nombre: "Samuel Tang Martínez Igual", foto: "img/staff/samuel-tang-martinez-igual.webp" },
       { rol: "Entrenador de porteros", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
       { rol: "Delegado", nombre: "Eduardo Valdés Menéndez", foto: "" },
