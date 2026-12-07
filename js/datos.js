@@ -241,7 +241,7 @@ export const SELECCIONES = [
     ],
     staff: [
       { rol: "Director deportivo", nombre: "Jorge Martínez Martínez", foto: "" },
-      { rol: "Entrenador", nombre: "Sergio Bao Nicieza", foto: "" },
+      { rol: "Entrenador", nombre: "Sergio Bao Nicieza", foto: "img/staff/sergio-bao-nicieza.webp" },
       { rol: "Entrenador", nombre: "Rubén Rozada Doval", foto: "img/staff/ruben-rozada-doval.webp" },
       { rol: "Entrenador de porteros", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
@@ -292,7 +292,7 @@ export const SELECCIONES = [
     ],
     staff: [
       { rol: "Director deportivo", nombre: "Jorge Martínez Martínez", foto: "" },
-      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "" },
+      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "img/staff/sergio-bao-nicieza.webp" },
       { rol: "Entrenadora", nombre: "Lucía Parajón Fernández", foto: "img/staff/lucia-parajon-fernandez.webp" },
       { rol: "Entrenadora", nombre: "Nerea García González", foto: "img/staff/nerea-garcia-gonzalez.webp" },
       { rol: "Entrenador de porteras", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
@@ -344,7 +344,7 @@ export const SELECCIONES = [
     ],
     staff: [
       { rol: "Director deportivo", nombre: "Jorge Martínez Martínez", foto: "" },
-      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "" },
+      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "img/staff/sergio-bao-nicieza.webp" },
       { rol: "Entrenador", nombre: "Álex Cortina Gallegos", foto: "img/staff/alex-cortina-gallegos.webp" },
       { rol: "Entrenador", nombre: "José Arconada Ocariz", foto: "img/staff/jose-arconada-ocariz.webp" },
       { rol: "Entrenador de porteros", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
@@ -393,7 +393,7 @@ export const SELECCIONES = [
     ],
     staff: [
       { rol: "Director deportivo", nombre: "Jorge Martínez Martínez", foto: "" },
-      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "" },
+      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "img/staff/sergio-bao-nicieza.webp" },
       { rol: "Entrenador", nombre: "Raúl Vallejo Martínez", foto: "img/staff/raul-vallejo-martinez.webp" },
       { rol: "Entrenadora", nombre: "Ana García Blanco", foto: "" },
       { rol: "Entrenador de porteras", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
@@ -442,7 +442,7 @@ export const SELECCIONES = [
     ],
     staff: [
       { rol: "Director deportivo", nombre: "Jorge Martínez Martínez", foto: "" },
-      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "" },
+      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "img/staff/sergio-bao-nicieza.webp" },
       { rol: "Entrenador", nombre: "Ángel C. Perianes Gutiérrez", foto: "img/staff/angel-c-perianes-gutierrez.webp" },
       { rol: "Entrenador", nombre: "Samuel Tang Martínez Igual", foto: "img/staff/samuel-tang-martinez-igual.webp" },
       { rol: "Entrenador de porteros", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
@@ -490,7 +490,7 @@ export const SELECCIONES = [
     ],
     staff: [
       { rol: "Director deportivo", nombre: "Jorge Martínez Martínez", foto: "" },
-      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "" },
+      { rol: "Director técnico", nombre: "Sergio Bao Nicieza", foto: "img/staff/sergio-bao-nicieza.webp" },
       { rol: "Entrenadora", nombre: "Carmen García-Calvo López", foto: "img/staff/carmen-garcia-calvo-lopez.webp" },
       { rol: "Entrenadora", nombre: "Cristina Pevida Díaz", foto: "img/staff/cristina-pevida-diaz.webp" },
       { rol: "Entrenador de porteras", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
