@@ -246,7 +246,7 @@ export const SELECCIONES = [
       { rol: "Entrenador de porteros", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
       { rol: "Delegado", nombre: "Eduardo Valdés Menéndez", foto: "" },
-      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "" }
+      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "img/staff/francisco-cimadevilla-perez.webp" }
     ],
     plantilla: [
       { nombre: "Juan José Estupiñán Freire", club: "Agrupación Balonmano Gijón Jovellanos", foto: "img/jugadores/infantil-masculina/juan-jose-estupinan-freire.webp" },
@@ -298,7 +298,7 @@ export const SELECCIONES = [
       { rol: "Entrenador de porteras", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
       { rol: "Delegada", nombre: "Sandra Pascual Castedo", foto: "img/staff/sandra-pascual-castedo.webp" },
-      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "" }
+      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "img/staff/francisco-cimadevilla-perez.webp" }
     ],
     plantilla: [
       { nombre: "Paula Bustio Tejero", club: "Club Balonmano Gijón", foto: "img/jugadores/infantil-femenina/paula-bustio-tejero.webp" },
@@ -350,7 +350,7 @@ export const SELECCIONES = [
       { rol: "Entrenador de porteros", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
       { rol: "Delegado", nombre: "Eduardo Valdés Menéndez", foto: "" },
-      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "" }
+      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "img/staff/francisco-cimadevilla-perez.webp" }
     ],
     plantilla: [
       { nombre: "Yago Villa Suárez", club: "Agrupación Balonmano Gijón Jovellanos", foto: "img/jugadores/cadete-masculina/yago-villa-suarez.webp" },
@@ -399,7 +399,7 @@ export const SELECCIONES = [
       { rol: "Entrenador de porteras", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
       { rol: "Delegada", nombre: "Sandra Pascual Castedo", foto: "img/staff/sandra-pascual-castedo.webp" },
-      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "" }
+      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "img/staff/francisco-cimadevilla-perez.webp" }
     ],
     plantilla: [
       { nombre: "Teresa Álvarez Martínez", club: "Asociación Atlética Avilesina", foto: "img/jugadores/cadete-femenina/teresa-alvarez-martinez.webp" },
@@ -448,7 +448,7 @@ export const SELECCIONES = [
       { rol: "Entrenador de porteros", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
       { rol: "Delegado", nombre: "Eduardo Valdés Menéndez", foto: "" },
-      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "" }
+      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "img/staff/francisco-cimadevilla-perez.webp" }
     ],
     plantilla: [
       { nombre: "Lucas Arias Pérez", club: "Agrupación Balonmano Gijón Jovellanos", foto: "img/jugadores/juvenil-masculina/lucas-arias-perez.webp" },
@@ -496,7 +496,7 @@ export const SELECCIONES = [
       { rol: "Entrenador de porteras", nombre: "Antonio Suárez Crespo", foto: "img/staff/antonio-suarez-crespo.webp" },
       { rol: "Fisioterapeuta", nombre: "Patricia Tejero Álvarez", foto: "img/staff/patricia-tejero-alvarez.webp" },
       { rol: "Delegada", nombre: "Sandra Pascual Castedo", foto: "img/staff/sandra-pascual-castedo.webp" },
-      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "" }
+      { rol: "Responsable de selecciones", nombre: "Francisco Cimadevilla Pérez", foto: "img/staff/francisco-cimadevilla-perez.webp" }
     ],
     plantilla: [
       { nombre: "Paula Fernández Morilla", club: "Club Balonmano Gijón", foto: "img/jugadores/juvenil-femenina/paula-fernandez-morilla.webp" },
