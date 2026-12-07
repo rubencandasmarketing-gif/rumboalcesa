@@ -626,13 +626,16 @@ document.addEventListener("click", e => {
   if (b) renderAgendaDia(b.dataset.fecha);
 });
 
-/** Amistosos de preparación aún por jugar (de hoy en adelante), agrupados por
-    día y localidad. Con idSeleccion, solo los de esa selección. Si no queda
-    ninguno, devuelve "" y el bloque no sale. */
+/** Amistosos de preparación, agrupados por día y localidad: los que quedan por
+    jugar y los ya jugados que tienen resultado. Con idSeleccion, solo los de
+    esa selección. Si no hay ninguno, o el campeonato ya empezó, devuelve "". */
 function amistososHTML(idSeleccion = "") {
   const hoy = hoyISO();
+  const jugado = a => a.golesAsturias != null && a.golesRival != null;
+  const inicio = todosLosPartidos().map(t => t.partido.fecha).sort()[0];
+  if (inicio && hoy >= inicio) return "";
   const lista = AMISTOSOS
-    .filter(a => a.fecha >= hoy && (!idSeleccion || a.seleccion === idSeleccion))
+    .filter(a => (a.fecha >= hoy || jugado(a)) && (!idSeleccion || a.seleccion === idSeleccion))
     .sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
   if (!lista.length) return "";
   const grupos = new Map();
@@ -646,16 +649,20 @@ function amistososHTML(idSeleccion = "") {
     return `
       <article class="amistoso">
         <header class="amistoso__cab">
-          <p class="amistoso__dia">${fechaLarga(g[0].fecha)} · ${esc(textoFaltan(diasHasta(g[0].fecha)))}</p>
+          <p class="amistoso__dia">${fechaLarga(g[0].fecha)}${g[0].fecha >= hoy && !g.every(jugado) ? ` · ${esc(textoFaltan(diasHasta(g[0].fecha)))}` : ""}</p>
           <h3 class="amistoso__sitio">${esc(g[0].municipio)}</h3>
           ${unLugar ? `<p class="amistoso__lugar">${esc(g[0].lugar)}</p>` : ""}
         </header>
         <ul class="amistoso__lista">
           ${g.map(a => {
             const sel = SELECCIONES.find(s => s.id === a.seleccion);
-            const cruce = a.local ? `Asturias – ${esc(a.rival)}` : `${esc(a.rival)} – Asturias`;
+            const gA = `<b class="amistoso__goles">${esc(a.golesAsturias)}</b>`;
+            const gR = `<b class="amistoso__goles">${esc(a.golesRival)}</b>`;
+            const cruce = jugado(a)
+              ? (a.local ? `Asturias ${gA} – ${gR} ${esc(a.rival)}` : `${esc(a.rival)} ${gR} – ${gA} Asturias`)
+              : (a.local ? `Asturias – ${esc(a.rival)}` : `${esc(a.rival)} – Asturias`);
             const dentro = `
-              <span class="amistoso__hora">${esc(a.hora)}</span>
+              ${jugado(a) ? `<span class="amistoso__hora amistoso__hora--final">Final</span>` : `<span class="amistoso__hora">${esc(a.hora)}</span>`}
               <span class="amistoso__sel">${esc(sel ? nombreSeleccion(sel) : "")}</span>
               <span class="amistoso__cruce">${cruce}</span>
               ${unLugar ? "" : `<span class="amistoso__pab">${esc(a.lugar)}</span>`}`;

@@ -107,12 +107,17 @@ export const SEDES = [
 /* --- AMISTOSOS DE PREPARACIÓN --------------------------------------------- */
 /* Partidos de preparación antes del CESA (noticias de fbmpa.es). Van aparte
    del calendario del campeonato: no entran en la agenda ni en la cuenta atrás.
-   Salen en la portada y en la página de cada selección, y desaparecen solos
-   al día siguiente de jugarse. 'local: false' cuando Asturias juega fuera
-   (se pinta "Rival – Asturias"). 'seleccion' es el id de SELECCIONES. */
+   Salen en la portada y en la página de cada selección. 'local: false'
+   cuando Asturias juega fuera (se pinta "Rival – Asturias"). 'seleccion' es
+   el id de SELECCIONES.
+   Resultado: añadir golesAsturias y golesRival al partido; sale el marcador
+   en lugar de la hora y el partido se queda a la vista. Un amistoso ya pasado
+   y sin resultado se retira solo al día siguiente. El bloque entero
+   desaparece cuando empieza el campeonato. */
 export const AMISTOSOS = [
   // Lunes 7 de diciembre de 2026 — Asturias – Galicia
   { fecha: "2026-12-07", hora: "12:00", seleccion: "juvenil-femenina",  rival: "Galicia", local: true,
+    golesAsturias: 24, golesRival: 32,
     lugar: "Polideportivo Municipal de Pola de Laviana", municipio: "Pola de Laviana" },
   { fecha: "2026-12-07", hora: "13:30", seleccion: "juvenil-masculina", rival: "Galicia", local: true,
     lugar: "Polideportivo Municipal de Pola de Laviana", municipio: "Pola de Laviana" },
