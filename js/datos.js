@@ -120,6 +120,7 @@ export const AMISTOSOS = [
     golesAsturias: 24, golesRival: 32,
     lugar: "Polideportivo Municipal de Pola de Laviana", municipio: "Pola de Laviana" },
   { fecha: "2026-12-07", hora: "13:30", seleccion: "juvenil-masculina", rival: "Galicia", local: true,
+    golesAsturias: 23, golesRival: 44,
     lugar: "Polideportivo Municipal de Pola de Laviana", municipio: "Pola de Laviana" },
   // Martes 8 de diciembre de 2026 — Castilla y León – Asturias
   { fecha: "2026-12-08", hora: "10:00", seleccion: "infantil-masculina", rival: "Castilla y León", local: false,
