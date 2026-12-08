@@ -131,6 +131,7 @@ export const AMISTOSOS = [
   { fecha: "2026-12-08", hora: "13:15", seleccion: "juvenil-masculina",  rival: "Castilla y León", local: false,
     lugar: "Polideportivo Antonio Sánchez del Valle", municipio: "Santa Lucía de Gordón" },
   { fecha: "2026-12-08", hora: "10:45", seleccion: "cadete-femenina",    rival: "Castilla y León", local: false,
+    golesAsturias: 30, golesRival: 35,
     lugar: "Pabellón C.H.F.", municipio: "León" },
   { fecha: "2026-12-08", hora: "11:30", seleccion: "infantil-femenina",  rival: "Castilla y León", local: false,
     lugar: "Pabellón Hispánico", municipio: "León" },
