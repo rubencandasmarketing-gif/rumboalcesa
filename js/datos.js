@@ -124,6 +124,7 @@ export const AMISTOSOS = [
     lugar: "Polideportivo Municipal de Pola de Laviana", municipio: "Pola de Laviana" },
   // Martes 8 de diciembre de 2026 — Castilla y León – Asturias
   { fecha: "2026-12-08", hora: "10:00", seleccion: "infantil-masculina", rival: "Castilla y León", local: false,
+    golesAsturias: 23, golesRival: 38,
     lugar: "Polideportivo Antonio Sánchez del Valle", municipio: "Santa Lucía de Gordón" },
   { fecha: "2026-12-08", hora: "11:30", seleccion: "cadete-masculina",   rival: "Castilla y León", local: false,
     lugar: "Polideportivo Antonio Sánchez del Valle", municipio: "Santa Lucía de Gordón" },
