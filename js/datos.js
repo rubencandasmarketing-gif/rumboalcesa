@@ -138,6 +138,7 @@ export const AMISTOSOS = [
     golesAsturias: 28, golesRival: 24,
     lugar: "Pabellón Hispánico", municipio: "León" },
   { fecha: "2026-12-08", hora: "12:30", seleccion: "juvenil-femenina",   rival: "Castilla y León", local: false,
+    golesAsturias: 26, golesRival: 32,
     lugar: "Pabellón C.H.F.", municipio: "León" }
 ];
 
