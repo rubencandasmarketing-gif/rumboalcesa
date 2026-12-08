@@ -262,7 +262,7 @@ export const SELECCIONES = [
       { nombre: "Daniel Fernández Álvarez", club: "C.D. Villa de Luanco", foto: "img/jugadores/infantil-masculina/daniel-fernandez-alvarez.webp" },
       { nombre: "Martín García-Rovés Álvarez", club: "G.D. Bosco – Asociación Atlética Avilesina", foto: "img/jugadores/infantil-masculina/martin-garcia-roves-alvarez.webp" },
       { nombre: "Martín López Hervés", club: "G.D. Bosco – Asociación Atlética Avilesina", foto: "img/jugadores/infantil-masculina/martin-lopez-herves.webp" },
-      { nombre: "Lucas Novoa Fernández", club: "Club Balonmano Vetusta", foto: "img/jugadores/infantil-masculina/lucas-novoa-fernandez.webp" },
+      { nombre: "Lucas Novoa González", club: "Club Balonmano Vetusta", foto: "img/jugadores/infantil-masculina/lucas-novoa-gonzalez.webp" },
       { nombre: "Rodrigo Villapún Sánchez", club: "Real Grupo de Cultura Covadonga", foto: "img/jugadores/infantil-masculina/rodrigo-villapun-sanchez.webp" },
       { nombre: "Adrián Álvarez Ancizu", club: "Real Grupo de Cultura Covadonga", foto: "img/jugadores/infantil-masculina/adrian-alvarez-ancizu.webp" },
       { nombre: "Javier Suárez del Valle", club: "Real Grupo de Cultura Covadonga", foto: "img/jugadores/infantil-masculina/javier-suarez-del-valle.webp" }
