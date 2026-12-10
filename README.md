@@ -145,7 +145,7 @@ hacerlo. Los números son los que se le dieron a él.
 **Errores y cosas que pueden confundir**
 
 5. Faltan 3 fotos del cuerpo técnico: Jorge Martínez, Eduardo Valdés y Ana García Blanco (mientras, salen con el símbolo de la federación). EN ESPERA: ya están avisados; no preguntar, subirlas cuando Rubén las mande.
-6. Juvenil masculina: faltan las fotos de Mauro Castaño Pérez y de Pablo Rodríguez Crespo (entró en la convocatoria el 2 de diciembre). EN ESPERA: igual que el 5.
+6. Juvenil masculina: falta la foto de Pablo Rodríguez Crespo (entró en la convocatoria el 2 de diciembre). EN ESPERA: igual que el 5.
 8. `directo.html?demo` enseña un partido de ejemplo del año pasado. DECIDIDO: se deja hasta que empiece el torneo (sirve para enseñar la web a patrocinadores); quitarlo el 3 de enero de 2027 o antes.
 
 **Contenido que falta**
