@@ -465,7 +465,7 @@ export const SELECCIONES = [
       { nombre: "Marco García de Diego", club: "Agrupación Balonmano Gijón Jovellanos", foto: "img/jugadores/juvenil-masculina/marco-garcia-de-diego.webp" },
       { nombre: "Hugo González Suárez", club: "Club Balonmano Xuntura Base Oviedo", foto: "img/jugadores/juvenil-masculina/hugo-gonzalez-suarez.webp" },
       { nombre: "Sergio Joglar Suárez", club: "Club Balonmano Xuntura Base Oviedo", foto: "img/jugadores/juvenil-masculina/sergio-joglar-suarez.webp" },
-      { nombre: "Pablo Rodríguez Crespo", club: "Club Balonmano Xuntura Base Oviedo", foto: "" },
+      { nombre: "Pablo Rodríguez Crespo", club: "Club Balonmano Xuntura Base Oviedo", foto: "img/jugadores/juvenil-masculina/pablo-rodriguez-crespo.webp" },
       { nombre: "Alejandro García Gutiérrez", club: "C.D. Villa de Luanco", foto: "img/jugadores/juvenil-masculina/alejandro-garcia-gutierrez.webp" },
       { nombre: "Adrián Peláez Rosel", club: "G.D. Bosco – Asociación Atlética Avilesina", foto: "img/jugadores/juvenil-masculina/adrian-pelaez-rosel.webp" },
       { nombre: "Mauro Castaño Pérez", club: "Real Grupo de Cultura Covadonga", foto: "img/jugadores/juvenil-masculina/mauro-castano-perez.webp" },
