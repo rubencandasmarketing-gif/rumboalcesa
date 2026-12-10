@@ -216,6 +216,13 @@ export const PATROCINADORES = [
     url: "https://www.instagram.com/academia_ayala/",   // su web no carga: se enlaza su Instagram
     nivel: "",
     fondo: "#00247D"
+  },
+  {
+    // Imagotipo en positivo (negro, fondo transparente), del PDF de la marca
+    nombre: "Senda Entrenamiento y Salud",
+    logo: "img/patrocinadores/senda.png",
+    url: "https://www.instagram.com/sendaentrenamiento/",
+    nivel: ""
   }
 ];
 
