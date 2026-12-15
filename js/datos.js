@@ -110,10 +110,12 @@ export const SEDES = [
    Salen en la portada y en la página de cada selección. 'local: false'
    cuando Asturias juega fuera (se pinta "Rival – Asturias"). 'seleccion' es
    el id de SELECCIONES.
+   'torneo' (opcional): nombre del torneo, sale en la cabecera de la tarjeta.
    Resultado: añadir golesAsturias y golesRival al partido; sale el marcador
    en lugar de la hora y el partido se queda a la vista. Un amistoso ya pasado
    y sin resultado se retira solo al día siguiente. El bloque entero
    desaparece cuando empieza el campeonato. */
+const TORNEO_SANTIAGO = "IV Torneo Nacional Deputación da Coruña";
 export const AMISTOSOS = [
   // Lunes 7 de diciembre de 2026 — Asturias – Galicia
   { fecha: "2026-12-07", hora: "12:00", seleccion: "juvenil-femenina",  rival: "Galicia", local: true,
@@ -140,7 +142,30 @@ export const AMISTOSOS = [
     lugar: "Pabellón Hispánico", municipio: "León" },
   { fecha: "2026-12-08", hora: "12:30", seleccion: "juvenil-femenina",   rival: "Castilla y León", local: false,
     golesAsturias: 26, golesRival: 32,
-    lugar: "Pabellón C.H.F.", municipio: "León" }
+    lugar: "Pabellón C.H.F.", municipio: "León" },
+  // 19 y 20 de diciembre de 2026 — torneo en Santiago de Compostela (calendario
+  // general de la Federación Galega). Juegan infantiles y cadetes; el orden
+  // de cada cruce es el del calendario.
+  { fecha: "2026-12-19", hora: "13:00", seleccion: "cadete-masculina", rival: "Madeira", local: false,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Quiroga Palacios", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-19", hora: "14:45", seleccion: "cadete-femenina", rival: "Madeira", local: false,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Quiroga Palacios", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-19", hora: "16:30", seleccion: "infantil-femenina", rival: "Porto", local: false,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-19", hora: "18:00", seleccion: "infantil-masculina", rival: "Porto", local: false,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-19", hora: "19:30", seleccion: "cadete-masculina", rival: "Porto", local: true,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-19", hora: "21:15", seleccion: "cadete-femenina", rival: "Porto", local: true,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-20", hora: "09:30", seleccion: "infantil-masculina", rival: "Galicia", local: false,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Restollal", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-20", hora: "10:00", seleccion: "infantil-femenina", rival: "Galicia", local: false,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-20", hora: "12:45", seleccion: "cadete-masculina", rival: "Galicia", local: false,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Restollal", municipio: "Santiago de Compostela" },
+  { fecha: "2026-12-20", hora: "13:15", seleccion: "cadete-femenina", rival: "Galicia", local: false,
+    torneo: TORNEO_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" }
 ];
 
 /* --- PATROCINADORES (todos los niveles) ---------------------------------- */

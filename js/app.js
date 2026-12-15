@@ -644,13 +644,17 @@ function amistososHTML(idSeleccion = "") {
     if (!grupos.has(k)) grupos.set(k, []);
     grupos.get(k).push(a);
   });
-  const tarjetas = [...grupos.values()].map(g => {
+  // Primero lo que queda por jugar; después, los resultados
+  const orden = [...grupos.values()];
+  const tarjetas = [...orden.filter(g => !g.every(jugado)), ...orden.filter(g => g.every(jugado))].map(g => {
     const unLugar = g.every(a => a.lugar === g[0].lugar);
+    const torneo = g[0].torneo && g.every(a => a.torneo === g[0].torneo) ? g[0].torneo : "";
     return `
       <article class="amistoso">
         <header class="amistoso__cab">
           <p class="amistoso__dia">${fechaLarga(g[0].fecha)}${g[0].fecha >= hoy && !g.every(jugado) ? ` · ${esc(textoFaltan(diasHasta(g[0].fecha)))}` : ""}</p>
           <h3 class="amistoso__sitio">${esc(g[0].municipio)}</h3>
+          ${torneo ? `<p class="amistoso__lugar amistoso__torneo">${esc(torneo)}</p>` : ""}
           ${unLugar ? `<p class="amistoso__lugar">${esc(g[0].lugar)}</p>` : ""}
         </header>
         <ul class="amistoso__lista">
