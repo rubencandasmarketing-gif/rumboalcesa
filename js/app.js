@@ -693,6 +693,7 @@ function amistososHTML(idSeleccion = "") {
               : `<li><a class="amistoso__fila" href="${sel.id}.html">${dentro}</a></li>`;
           }).join("")}
         </ul>
+        ${g[0].nota && g.every(a => a.nota === g[0].nota) ? `<p class="amistoso__nota">${esc(g[0].nota)}</p>` : ""}
       </article>`;
   }).join("");
   return `${tarjetas ? `<div class="amistosos__rejilla">${tarjetas}</div>` : ""}${resultados}`;
