@@ -644,9 +644,27 @@ function amistososHTML(idSeleccion = "") {
     if (!grupos.has(k)) grupos.set(k, []);
     grupos.get(k).push(a);
   });
-  // Primero lo que queda por jugar; después, los resultados
+  // En tarjetas, lo que queda por jugar. Los días ya jugados pasan a un
+  // desplegable cerrado, en una lista compacta de resultados.
   const orden = [...grupos.values()];
-  const tarjetas = [...orden.filter(g => !g.every(jugado)), ...orden.filter(g => g.every(jugado))].map(g => {
+  const pasados = orden.filter(g => g.every(jugado)).flat();
+  const diaMes = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short" });
+  const resultados = pasados.length ? `
+    <details class="amistosos__jugados">
+      <summary>Resultados de los amistosos ya jugados <span>(${pasados.length})</span></summary>
+      <ul class="amistosos__res">
+        ${pasados.map(a => {
+          const sel = SELECCIONES.find(s => s.id === a.seleccion);
+          const gA = `<b>${esc(a.golesAsturias)}</b>`, gR = `<b>${esc(a.golesRival)}</b>`;
+          return `<li>
+            <span class="amistosos__res-dia">${esc(diaMes.format(new Date(a.fecha + "T12:00:00")).replace(".", ""))}</span>
+            <span class="amistosos__res-sel">${esc(sel ? nombreSeleccion(sel) : "")}</span>
+            <span class="amistosos__res-cruce">${a.local ? `Asturias ${gA} – ${gR} ${esc(a.rival)}` : `${esc(a.rival)} ${gR} – ${gA} Asturias`}</span>
+          </li>`;
+        }).join("")}
+      </ul>
+    </details>` : "";
+  const tarjetas = orden.filter(g => !g.every(jugado)).map(g => {
     const unLugar = g.every(a => a.lugar === g[0].lugar);
     const torneo = g[0].torneo && g.every(a => a.torneo === g[0].torneo) ? g[0].torneo : "";
     return `
@@ -677,7 +695,7 @@ function amistososHTML(idSeleccion = "") {
         </ul>
       </article>`;
   }).join("");
-  return `<div class="amistosos__rejilla">${tarjetas}</div>`;
+  return `${tarjetas ? `<div class="amistosos__rejilla">${tarjetas}</div>` : ""}${resultados}`;
 }
 
 function renderPortada() {

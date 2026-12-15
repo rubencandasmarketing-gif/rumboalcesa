@@ -793,6 +793,27 @@ section { padding-block: var(--sp-8); }
 .amistosos { padding-bottom: 0; }
 .amistosos--sel { margin-top: var(--sp-6); }
 .amistosos__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--sp-2); align-items: start; }
+/* Amistosos ya jugados: desplegable cerrado con la lista de resultados */
+.amistosos__jugados { margin-top: var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
+.amistosos__jugados summary {
+  cursor: pointer; padding: .8rem var(--sp-2); font: 700 var(--step--1)/1.3 var(--font-body);
+  text-transform: uppercase; letter-spacing: .08em; color: var(--azul-800);
+}
+.amistosos__jugados summary span { color: var(--muted); font-weight: 600; }
+.amistosos__jugados summary:hover { background: var(--azul-50); border-radius: var(--r-md); }
+.amistosos__res { list-style: none; margin: 0; padding: 0; }
+.amistosos__res li {
+  display: grid; grid-template-columns: 3.6em 11em minmax(0, 1fr); gap: .2rem .8rem; align-items: baseline;
+  padding: .5rem var(--sp-2); border-top: 1px solid var(--line); font-size: var(--step--1);
+}
+.amistosos__res-dia { color: var(--muted); font-variant-numeric: tabular-nums; }
+.amistosos__res-sel { font: 700 .7rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--azul-700); }
+.amistosos__res-cruce { font: 600 var(--step-0)/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .015em; }
+.amistosos__res-cruce b { font-weight: 700; color: var(--azul-800); font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) {
+  .amistosos__res li { grid-template-columns: 3.6em minmax(0, 1fr); }
+  .amistosos__res-cruce { grid-column: 2; }
+}
 .amistoso { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--amarillo); border-radius: var(--r-md); box-shadow: var(--shadow-md); overflow: hidden; }
 .amistoso__cab { padding: var(--sp-2) var(--sp-2) .8rem; }
 .amistoso__dia { margin: 0 0 .3rem; font: 700 .72rem/1.3 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--azul-800); }
