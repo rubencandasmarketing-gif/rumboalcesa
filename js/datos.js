@@ -165,6 +165,7 @@ export const AMISTOSOS = [
     golesAsturias: 37, golesRival: 43,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" },
   { fecha: "2026-12-19", hora: "20:15", seleccion: "cadete-femenina", rival: "Madeira", local: false,
+    golesAsturias: 34, golesRival: 20,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón Quiroga Palacios", municipio: "Santiago de Compostela" },
   { fecha: "2026-12-20", hora: "09:30", seleccion: "infantil-femenina", rival: "Galicia", local: false,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" },
