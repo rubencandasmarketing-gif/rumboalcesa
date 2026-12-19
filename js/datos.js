@@ -150,8 +150,10 @@ export const AMISTOSOS = [
   // cambia horas, cruces y pabellones del primero). Juegan infantiles y
   // cadetes. La hora es el inicio de la franja, que incluye el calentamiento.
   { fecha: "2026-12-19", hora: "14:30", seleccion: "cadete-femenina", rival: "Porto", local: false,
+    golesAsturias: 38, golesRival: 23,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón Quiroga Palacios", municipio: "Santiago de Compostela" },
   { fecha: "2026-12-19", hora: "15:00", seleccion: "cadete-masculina", rival: "Galicia", local: false,
+    golesAsturias: 38, golesRival: 42,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" },
   { fecha: "2026-12-19", hora: "16:15", seleccion: "infantil-masculina", rival: "Porto", local: false,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón Quiroga Palacios", municipio: "Santiago de Compostela" },
