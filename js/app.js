@@ -644,14 +644,16 @@ function amistososHTML(idSeleccion = "") {
     if (!grupos.has(k)) grupos.set(k, []);
     grupos.get(k).push(a);
   });
-  // En tarjetas, lo que queda por jugar. Los días ya jugados pasan a un
-  // desplegable cerrado, en una lista compacta de resultados.
+  // En tarjetas, lo que queda por jugar y lo recién jugado (el resultado se
+  // queda a la vista 3 días). Los días más antiguos pasan a un desplegable
+  // cerrado, en una lista compacta de resultados.
   const orden = [...grupos.values()];
-  const pasados = orden.filter(g => g.every(jugado)).flat();
+  const antiguo = g => g.every(jugado) && diasHasta(g[0].fecha) < -3;
+  const pasados = orden.filter(antiguo).flat();
   const diaMes = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short" });
   const resultados = pasados.length ? `
     <details class="amistosos__jugados">
-      <summary>Resultados de los amistosos ya jugados <span>(${pasados.length})</span></summary>
+      <summary>Resultados de amistosos anteriores <span>(${pasados.length})</span></summary>
       <ul class="amistosos__res">
         ${pasados.map(a => {
           const sel = SELECCIONES.find(s => s.id === a.seleccion);
@@ -664,7 +666,7 @@ function amistososHTML(idSeleccion = "") {
         }).join("")}
       </ul>
     </details>` : "";
-  const tarjetas = orden.filter(g => !g.every(jugado)).map(g => {
+  const tarjetas = orden.filter(g => !antiguo(g)).map(g => {
     const unLugar = g.every(a => a.lugar === g[0].lugar);
     const torneo = g[0].torneo && g.every(a => a.torneo === g[0].torneo) ? g[0].torneo : "";
     return `
@@ -693,7 +695,7 @@ function amistososHTML(idSeleccion = "") {
               : `<li><a class="amistoso__fila" href="${sel.id}.html">${dentro}</a></li>`;
           }).join("")}
         </ul>
-        ${g[0].nota && g.every(a => a.nota === g[0].nota) ? `<p class="amistoso__nota">${esc(g[0].nota)}</p>` : ""}
+        ${g[0].nota && !g.every(jugado) && g.every(a => a.nota === g[0].nota) ? `<p class="amistoso__nota">${esc(g[0].nota)}</p>` : ""}
       </article>`;
   }).join("");
   return `${tarjetas ? `<div class="amistosos__rejilla">${tarjetas}</div>` : ""}${resultados}`;
