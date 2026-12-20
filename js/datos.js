@@ -174,8 +174,10 @@ export const AMISTOSOS = [
     golesAsturias: 31, golesRival: 43,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón O Restollal", municipio: "Santiago de Compostela" },
   { fecha: "2026-12-20", hora: "11:45", seleccion: "cadete-masculina", rival: "Madeira", local: false,
+    golesAsturias: 42, golesRival: 35,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón O Milladoiro (Ames)", municipio: "Santiago de Compostela" },
   { fecha: "2026-12-20", hora: "12:45", seleccion: "cadete-femenina", rival: "Galicia", local: false,
+    golesAsturias: 33, golesRival: 31,
     torneo: TORNEO_SANTIAGO, nota: NOTA_SANTIAGO, lugar: "Pabellón Santa Isabel", municipio: "Santiago de Compostela" }
 ];
 
