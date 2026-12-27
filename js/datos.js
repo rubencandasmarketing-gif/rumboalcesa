@@ -320,13 +320,13 @@ export const SELECCIONES = [
     partidos: [
       { id: "im-j1", fecha: "2027-01-03", hora: "15:45", fase: "Fase de grupos — J1",
         rival: "La Rioja", sede: "blanes-2",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "LyD-TAcKORI", galeria: "" },
       { id: "im-j2", fecha: "2027-01-04", hora: "09:30", fase: "Fase de grupos — J2",
         rival: "Melilla", sede: "blanes-roja",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "RlaFp1eT0nA", galeria: "" },
       { id: "im-j3", fecha: "2027-01-04", hora: "17:30", fase: "Fase de grupos — J3",
         rival: "Canarias", sede: "lloret",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "jxu-kFF7aWA", galeria: "" }
     ]
   },
   {
@@ -372,13 +372,13 @@ export const SELECCIONES = [
     partidos: [
       { id: "if-j1", fecha: "2027-01-03", hora: "11:15", fase: "Fase de grupos — J1",
         rival: "Región de Murcia", sede: "blanes-3",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "tta-hvK1yTw", galeria: "" },
       { id: "if-j2", fecha: "2027-01-04", hora: "09:30", fase: "Fase de grupos — J2",
         rival: "Baleares", sede: "blanes-4",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "XNWqtH0x-gw", galeria: "" },
       { id: "if-j3", fecha: "2027-01-04", hora: "19:15", fase: "Fase de grupos — J3",
         rival: "Ceuta", sede: "blanes-1",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "o4XKOfanGcI", galeria: "" }
     ]
   },
   {
@@ -424,10 +424,10 @@ export const SELECCIONES = [
     partidos: [
       { id: "cm-j1", fecha: "2027-01-03", hora: "09:30", fase: "Fase de grupos — J1",
         rival: "Navarra", sede: "blanes-3",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "a4uw-2hu5rk", galeria: "" },
       { id: "cm-j2", fecha: "2027-01-04", hora: "15:45", fase: "Fase de grupos — J2",
         rival: "Extremadura", sede: "blanes-1",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "rGwfjEbMlMs", galeria: "" }
     ]
   },
   {
@@ -473,10 +473,10 @@ export const SELECCIONES = [
     partidos: [
       { id: "cf-j1", fecha: "2027-01-03", hora: "09:30", fase: "Fase de grupos — J1",
         rival: "Cantabria", sede: "malgrat",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "9oM-UVK7XMk", galeria: "" },
       { id: "cf-j2", fecha: "2027-01-03", hora: "19:15", fase: "Fase de grupos — J2",
         rival: "La Rioja", sede: "blanes-4",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "0uwi1vwcmWs", galeria: "" }
     ]
   },
   {
@@ -522,10 +522,10 @@ export const SELECCIONES = [
     partidos: [
       { id: "jm-j1", fecha: "2027-01-03", hora: "17:30", fase: "Fase de grupos — J1",
         rival: "Cantabria", sede: "blanes-3",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "2rbW7jBkFgw", galeria: "" },
       { id: "jm-j2", fecha: "2027-01-04", hora: "19:15", fase: "Fase de grupos — J2",
         rival: "Canarias", sede: "lloret-2",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "KkTxrjGqNk8", galeria: "" }
     ]
   },
   {
@@ -570,13 +570,13 @@ export const SELECCIONES = [
     partidos: [
       { id: "jf-j1", fecha: "2027-01-03", hora: "13:00", fase: "Fase de grupos — J1",
         rival: "Canarias", sede: "blanes-2",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "tERvN2NChQ0", galeria: "" },
       { id: "jf-j2", fecha: "2027-01-04", hora: "13:00", fase: "Fase de grupos — J2",
         rival: "Cantabria", sede: "blanes-1",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" },
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "cduiRfVd7yQ", galeria: "" },
       { id: "jf-j3", fecha: "2027-01-05", hora: "09:30", fase: "Fase de grupos — J3",
         rival: "Región de Murcia", sede: "blanes-1",
-        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "", galeria: "" }
+        estado: "programado", golesAsturias: null, golesRival: null, youtubeId: "ckc0wpDhlXE", galeria: "" }
     ]
   }
 ];
