@@ -25,6 +25,9 @@ export const TIENDA = {
    - precio: sin IVA, como en el boletín. null = aún sin precio.
    - talla: true si al pedir hay que indicar talla (el correo la pregunta).
    - foto: img/tienda/<id>.webp, 4:5 (ver img/tienda/LEEME.md)
+   - video (opcional): img/tienda/<id>.mp4, 4:5, sin sonido y corto (una
+     vuelta de la prenda, ~8 s). Se reproduce en bucle mientras la tarjeta
+     está a la vista; la foto queda de portada y de reserva.
    --------------------------------------------------------------------- */
 export const CATALOGO = [
   {
@@ -45,11 +48,21 @@ export const CATALOGO = [
     detalle: 'Todas las tallas',
     foto: 'img/tienda/sudadera.webp', precio: 16.50, talla: true
   },
+  /* La camiseta de juego nueva viene en dos colores (vídeos del 23 de
+     diciembre de 2026): una tarjeta por color, con la prenda girando. */
   {
-    id: 'camiseta-seleccion', estado: 'proximamente',
-    nombre: 'Camiseta de juego Selección',
+    id: 'camiseta-seleccion-azul', estado: 'proximamente',
+    nombre: 'Camiseta de juego Selección · Azul',
     detalle: 'Nuevo modelo CESA 2027 · Todas las tallas',
-    foto: 'img/tienda/camiseta-seleccion.webp', precio: null, talla: true
+    foto: 'img/tienda/camiseta-seleccion-azul.webp',
+    video: 'img/tienda/camiseta-seleccion-azul.mp4', precio: null, talla: true
+  },
+  {
+    id: 'camiseta-seleccion-negra', estado: 'proximamente',
+    nombre: 'Camiseta de juego Selección · Negra',
+    detalle: 'Nuevo modelo CESA 2027 · Todas las tallas',
+    foto: 'img/tienda/camiseta-seleccion-negra.webp',
+    video: 'img/tienda/camiseta-seleccion-negra.mp4', precio: null, talla: true
   },
   {
     id: 'camiseta-playa', estado: 'bajo-pedido',

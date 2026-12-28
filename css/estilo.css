@@ -1852,6 +1852,7 @@ a.amistoso__fila:hover, a.amistoso__fila:focus-visible { background: var(--azul-
 }
 .t-card__fig { aspect-ratio: 4/5; background: var(--azul-50); position: relative; overflow: hidden; }
 .t-card__fig img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.t-card__fig video { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
 .t-card:hover .t-card__fig img { transform: scale(1.03); }
 /* Sin foto real todavía: tienda.js añade .is-pendiente si la imagen no carga */
 .t-card__fig.is-pendiente {

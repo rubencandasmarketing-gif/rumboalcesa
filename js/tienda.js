@@ -41,7 +41,9 @@ function card(p) {
   const ok = pedible(p);
   return `<article class="t-card${ok ? '' : ' t-card--pronto'}" id="c-${p.id}">
     <div class="t-card__fig">
-      <img src="${esc(p.foto)}" alt="${esc(p.nombre)}" width="600" height="750" loading="lazy" decoding="async">
+      ${p.video
+        ? `<video src="${esc(p.video)}" poster="${esc(p.foto)}" width="480" height="600" muted loop playsinline preload="none" aria-label="${esc(p.nombre)}, la prenda girando"></video>`
+        : `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" width="600" height="750" loading="lazy" decoding="async">`}
       ${est ? `<span class="t-tag ${est.cls}">${est.txt}</span>` : ''}
     </div>
     <div class="t-card__body">
@@ -108,4 +110,14 @@ export function renderTienda(main) {
     img.addEventListener('error', pendiente);
     if (img.complete && !img.naturalWidth) pendiente();
   });
+  // Vídeos de prenda: giran solo mientras la tarjeta está a la vista. Quien
+  // tiene pedido "menos movimiento" en su sistema ve la foto fija.
+  const videos = $$('.t-card__fig video', main);
+  if (videos.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }), { threshold: 0.25 });
+    videos.forEach(v => { v.muted = true; obs.observe(v); });
+  }
 }
