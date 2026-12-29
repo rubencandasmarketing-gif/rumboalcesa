@@ -23,6 +23,7 @@ export const TIENDA = {
      "proximamente" se enseña sin botón de pedido.
    - detalle: la línea que el boletín pone bajo el nombre, tal cual.
    - precio: sin IVA, como en el boletín. null = aún sin precio.
+     En "proximamente" con precio, se enseña el precio pero sin botón de pedido.
    - talla: true si al pedir hay que indicar talla (el correo la pregunta).
    - foto: img/tienda/<id>.webp, 4:5 (ver img/tienda/LEEME.md)
    - video (opcional): img/tienda/<id>.mp4, 4:5, sin sonido y corto (una
@@ -55,14 +56,14 @@ export const CATALOGO = [
     nombre: 'Camiseta de juego Selección · Azul',
     detalle: 'Nuevo modelo CESA 2027 · Todas las tallas',
     foto: 'img/tienda/camiseta-seleccion-azul.webp',
-    video: 'img/tienda/camiseta-seleccion-azul.mp4', precio: null, talla: true
+    video: 'img/tienda/camiseta-seleccion-azul.mp4', precio: 33.00, talla: true
   },
   {
     id: 'camiseta-seleccion-negra', estado: 'proximamente',
     nombre: 'Camiseta de juego Selección · Negra',
     detalle: 'Nuevo modelo CESA 2027 · Todas las tallas',
     foto: 'img/tienda/camiseta-seleccion-negra.webp',
-    video: 'img/tienda/camiseta-seleccion-negra.mp4', precio: null, talla: true
+    video: 'img/tienda/camiseta-seleccion-negra.mp4', precio: 33.00, talla: true
   },
   {
     id: 'camiseta-playa', estado: 'bajo-pedido',

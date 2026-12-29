@@ -58,8 +58,13 @@ function card(p) {
       </div>
       <a class="btn btn--azul btn--bloque" href="${esc(mailto(p))}">Pedir por correo</a>`
       : `
-      <div class="t-price"><span class="t-price__now">Próximamente</span></div>
-      <span class="btn btn--bloque t-btn-off" aria-disabled="true">Aún no disponible</span>`}
+      ${p.precio != null
+        ? `<div class="t-price">
+        <span class="t-price__now">${eur(p.precio)}</span>
+        <span class="t-price__iva">+ IVA</span>
+      </div>`
+        : `<div class="t-price"><span class="t-price__now">Próximamente</span></div>`}
+      <span class="btn btn--bloque t-btn-off" aria-disabled="true">${p.precio != null ? 'Próximamente' : 'Aún no disponible'}</span>`}
     </div>
   </article>`;
 }
