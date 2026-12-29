@@ -52,14 +52,14 @@ export const CATALOGO = [
   /* La camiseta de juego nueva viene en dos colores (vídeos del 23 de
      diciembre de 2026): una tarjeta por color, con la prenda girando. */
   {
-    id: 'camiseta-seleccion-azul', estado: 'proximamente',
+    id: 'camiseta-seleccion-azul', estado: 'bajo-pedido',
     nombre: 'Camiseta de juego Selección · Azul',
     detalle: 'Nuevo modelo CESA 2027 · Todas las tallas',
     foto: 'img/tienda/camiseta-seleccion-azul.webp',
     video: 'img/tienda/camiseta-seleccion-azul.mp4', precio: 33.00, talla: true
   },
   {
-    id: 'camiseta-seleccion-negra', estado: 'proximamente',
+    id: 'camiseta-seleccion-negra', estado: 'bajo-pedido',
     nombre: 'Camiseta de juego Selección · Negra',
     detalle: 'Nuevo modelo CESA 2027 · Todas las tallas',
     foto: 'img/tienda/camiseta-seleccion-negra.webp',
