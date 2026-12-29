@@ -1848,8 +1848,6 @@ a.amistoso__fila:hover, a.amistoso__fila:focus-visible { background: var(--azul-
   display: flex; flex-direction: column; transition: box-shadow .25s var(--ease), transform .25s var(--ease);
 }
 .t-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-.t-card__fig { aspect-ratio: auto; height: 100%; }
-}
 .t-card__fig { aspect-ratio: 4/5; background: var(--azul-50); position: relative; overflow: hidden; }
 .t-card__fig img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .t-card__fig video { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
@@ -1904,9 +1902,3 @@ button.t-link {
 .t-modal td:first-child, .t-modal th:first-child { text-align: left; font-weight: 600; }
 .t-modal__x { float: right; border: 0; background: var(--paper-2); width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--ink); }
 .t-note { color: var(--muted); font-size: .85rem; margin: .8rem 0 0; }
-
-  position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px);
-  background: var(--ink); color: var(--paper); padding: .6rem 1rem; border-radius: var(--r-full);
-  font-weight: 600; font-size: .9rem; opacity: 0; transition: opacity .25s var(--ease), transform .25s var(--ease);
-  z-index: 80; pointer-events: none; box-shadow: var(--shadow-lg);
-}
